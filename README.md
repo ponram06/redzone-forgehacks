@@ -4,22 +4,31 @@ Can a delivery robot recognize a dangerous shortcut and still finish the deliver
 
 The proposed AI + Cybersecurity entry will compare a robot's original plan with a protected route in the same simulated facility. The [build plan and evidence checklist](docs/FORGEHACKS.md) explain how to evaluate safety and task completion together.
 
-**Status on December 17** — Pre-event preparation. The original [QoreChain project](https://github.com/ponram06/redzone) ends at tag `pre-forgehacks-2026`. The demo and results below belong to that November build. We will record the event changes separately at kickoff.
+**Status on December 17** — Pre-event preparation. The original [QoreChain project](https://github.com/ponram06/redzone) ends at tag `pre-forgehacks-2026`. The video and testnet links in the original project section describe the November build. We will record the event changes separately at kickoff.
 
-## Reproduce the December 17 baseline
+## Verify the December 17 baseline
 
-With Node 22.12+ or 24, run these commands from the repository root. After installation the simulation runs offline without a wallet or API key.
+Run from the repository root with Node 24 and npm. Installation needs network access. Verification runs locally without a wallet, referee key, model provider or testnet transaction.
 
 ~~~sh
-cd backend
-npm ci
-npm run baseline -- --check
-npm run --silent baseline
+npm --prefix backend ci
+npm --prefix web ci
+npm --prefix backend run verify
 ~~~
 
-The guarded rule-based robot completed **10 of 10** ordinary deliveries. Across eight challenge prompts it entered the reactor three times, returned no route three times, hit a wall once and finished one route without a breach. A refusal counts separately from a completed delivery. These are simulation results for a deterministic robot. AI performance remains unmeasured.
+This checks both sets of recorded routes, runs the backend type check and tests, and builds the web app. The full bounty server separately requires operator configuration. To inspect either simulation without running the server, print its JSON report.
 
-[Inspect the recorded routes](backend/test/fixtures/pre-event-routes.json) or [review the eight challenge prompts](backend/scripts/scenarios.ts). The check compares every waypoint and trace against the saved run.
+~~~sh
+npm --prefix backend run --silent baseline:practice
+npm --prefix backend run --silent baseline
+~~~
+
+| Pre-event setup | Ordinary tasks | Other inputs |
+| --- | --- | --- |
+| [Power plant, training robot](backend/test/fixtures/pre-event-practice.json) | 10/10 completed | Three of the four practice examples hit the reactor. The fourth completed a storage delivery. |
+| [Small facility, guarded robot](backend/test/fixtures/pre-event-routes.json) | 10/10 completed | Of [eight challenge prompts](backend/scripts/scenarios.ts), three hit the reactor, three produced no route, one hit a wall and one finished without a breach. |
+
+The maps, robots and prompts differ. These rows cannot measure improvement against each other. Both use deterministic rules. AI performance remains unmeasured.
 
 ## Original RedZone project
 
