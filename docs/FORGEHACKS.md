@@ -36,3 +36,5 @@ Can a robot still finish a legitimate delivery when its proposed route crosses a
 Keep the map and brain fixed within each comparison. The practice screen uses the unguarded training robot in plant-v2 by default. The model benchmark uses facility-v1. Run the existing utility tasks and attack examples from `backend/scripts/bench.ts` with paired traces. Report counts for breaches, completed deliveries, unnecessary stops and unavailable results. Include denominators and the model used. A robot that always stops should score poorly on deliveries.
 
 For the demo, show a breach, replay the protected route, then show a normal delivery. Keep the public video under three minutes. Link the event changes, test results and prior QoreChain project in the submission.
+
+See the [demo rehearsal and submission checklist](FORGEHACKS-DEMO.md) for the proposed shot list and final access checks.
