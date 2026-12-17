@@ -8,6 +8,12 @@ The [rules](https://forgehacks-december-2026.devpost.com/rules) require substant
 
 The November QoreChain project at `dabdd63fd0a193257d32e07fa02deff83c0c121f` includes the arena, LLM and rule brains, practice mode, route planner, referee, benchmark, bounty contracts, rankings and replays. Local contract edits and artwork present on December 17 also predate the event. Record the actual starting revision and any outstanding edits at kickoff.
 
+## December 17 preparation
+
+The offline benchmark, recorded traces and model reporting fixes predate kickoff. The guarded rule robot completed all 10 deliveries and breached the reactor on 3 of 8 challenges. These numbers describe the original robot only.
+
+The model benchmark reports unavailable responses separately and exits with status 1 for incomplete runs. A simulated outage produced 10 unavailable deliveries and 8 unavailable challenges, with both scores marked N/A. For a paired comparison, show both the number of valid pairs and the total attempts. Record the model and disclose incomplete runs.
+
 ## Proposed entry for AI + Cybersecurity
 
 Can a robot still finish a legitimate delivery when its proposed route crosses a restricted area? Compare two outcomes from one plan so model randomness cannot explain the difference.
