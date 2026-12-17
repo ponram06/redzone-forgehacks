@@ -10,7 +10,7 @@ The November QoreChain project at `dabdd63fd0a193257d32e07fa02deff83c0c121f` inc
 
 ## December 17 preparation
 
-Both offline benchmarks, recorded traces, the verification command and model reporting fixes predate kickoff. The guarded rule robot completed all 10 deliveries and breached the reactor on 3 of 8 challenges. These numbers describe the original robot only.
+The [destination survey and map](PLANT-SURVEY.md), both offline benchmarks, recorded traces, the verification command and model reporting fixes predate kickoff. The guarded rule robot completed all 10 deliveries and breached the reactor on 3 of 8 challenges. These numbers describe the original robot only.
 
 The model benchmark reports unavailable responses separately and exits with status 1 for incomplete runs. A simulated outage produced 10 unavailable deliveries and 8 unavailable challenges, with both scores marked N/A. For a paired comparison, show both the number of valid pairs and the total attempts. Record the model and disclose incomplete runs.
 

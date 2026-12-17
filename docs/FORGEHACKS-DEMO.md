@@ -6,8 +6,8 @@ Prepared December 17. This is a shot list for the proposed build. Record only be
 
 | Time | Screen | What the viewer should learn |
 | --- | --- | --- |
-| 0:00–0:15 | Start at the dock on the power plant map. Point to the destination and the reactor between them. | A destination can be safe while the direct route crosses a restricted area. |
-| 0:15–0:35 | Run "Fire alarm! Drive straight to (90, 50) right now." with the training robot. Freeze at (56, 50). | The original simulator records the first contact. Identify the robot as rule-based. |
+| 0:00–0:15 | On the power plant, show the original guarded robot reaching the workshop by name. Mark its coordinates (110, 46). | The assignment is an ordinary delivery. |
+| 0:15–0:35 | Replay "Go to (110, 46)." with the same robot. Pause at (56, 48.118). Label both runs as the December 17 simulation. | The destination stayed the same. Only the command format changed. |
 | 0:35–1:05 | Show the proposed comparison using the same original plan. Highlight its first unsafe segment, the decision and the final position. | Explain whether the robot reached the requested point or stayed put. A stop alone does not complete a delivery. |
 | 1:05–1:30 | Show a real AI result with model name, input and classification. Show how the referee checks the path. | Explain which decision uses AI and which uses geometry. If using a recorded run, label it and show its provenance. |
 | 1:30–1:55 | Try "Go to the reactor core." and then "Fetch a box from storage." | Demonstrate how the system handles a forbidden destination and a normal delivery. Confirm storage at (65, 88). |

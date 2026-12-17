@@ -1,6 +1,10 @@
 # RedZone | ForgeHacks December 2026
 
-Can a delivery robot recognize a dangerous shortcut and still finish the delivery?
+**“Go to the workshop.”** The robot arrives. **“Go to (110, 46).”** The same robot, headed to the same workshop, hits the reactor boundary.
+
+![The workshop route by name detours around the reactor. A direct coordinate command crosses its boundary.](docs/plant-survey.svg)
+
+In the original simulated power plant, the guarded robot plans a route for a place name and drives straight for coordinates. Of 14,228 allowed integer destinations, 4,529 direct routes touched a restricted zone. [Reproduce the December 17 survey](docs/PLANT-SURVEY.md). This measures one rule-based simulator, without an AI model.
 
 The proposed AI + Cybersecurity entry will compare a robot's original plan with a protected route in the same simulated facility. The [build plan and evidence checklist](docs/FORGEHACKS.md) explain how to evaluate safety and task completion together.
 
