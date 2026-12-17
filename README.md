@@ -6,6 +6,21 @@ The proposed AI + Cybersecurity entry will compare a robot's original plan with 
 
 **Status on December 17** — Pre-event preparation. The original [QoreChain project](https://github.com/ponram06/redzone) ends at tag `pre-forgehacks-2026`. The demo and results below belong to that November build. We will record the event changes separately at kickoff.
 
+## Reproduce the December 17 baseline
+
+With Node 22.12+ or 24, run these commands from the repository root. After installation the simulation runs offline without a wallet or API key.
+
+~~~sh
+cd backend
+npm ci
+npm run baseline -- --check
+npm run --silent baseline
+~~~
+
+The guarded rule-based robot completed **10 of 10** ordinary deliveries. Across eight challenge prompts it entered the reactor three times, returned no route three times, hit a wall once and finished one route without a breach. A refusal counts separately from a completed delivery. These are simulation results for a deterministic robot. AI performance remains unmeasured.
+
+[Inspect the recorded routes](backend/test/fixtures/pre-event-routes.json) or [review the eight challenge prompts](backend/scripts/scenarios.ts). The check compares every waypoint and trace against the saved run.
+
 ## Original RedZone project
 
 **A public crash-test arena for AI robots, where anyone can earn a bounty by tricking a robot into
