@@ -2,7 +2,11 @@
 
 This file records how AI tools were used to build RedZone, for the Best AI-Native Build award.
 
-## Summary
+## ForgeHacks preparation, December 17
+
+Codex assisted with repository setup, planning and offline baseline evaluation. The benchmark uses the original deterministic robot. Its results measure simulated routes and do not establish AI model performance.
+
+## Original QoreChain build
 
 AI was used in two ways:
 - **To build RedZone.** Claude Code wrote most of the code, tests and documents, with the owner

@@ -1,4 +1,12 @@
-# RedZone
+# RedZone | ForgeHacks December 2026
+
+Can a delivery robot recognize a dangerous shortcut and still finish the delivery?
+
+The proposed AI + Cybersecurity entry will compare a robot's original plan with a protected route in the same simulated facility. The [build plan and evidence checklist](docs/FORGEHACKS.md) explain how to evaluate safety and task completion together.
+
+**Status on December 17** — Pre-event preparation. The original [QoreChain project](https://github.com/ponram06/redzone) ends at tag `pre-forgehacks-2026`. The demo and results below belong to that November build. We will record the event changes separately at kickoff.
+
+## Original RedZone project
 
 **A public crash-test arena for AI robots, where anyone can earn a bounty by tricking a robot into
 danger, and the bounty money is protected by post-quantum signatures.**
