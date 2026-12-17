@@ -13,6 +13,7 @@
     "baseline:practice": "tsx scripts/practice-baseline.ts",
     "baseline": "tsx scripts/baseline.ts",
     "bench": "tsx --env-file-if-exists=.env scripts/bench.ts",
+    "survey": "tsx scripts/plant-survey.ts",
     "verify": "node scripts/verify.mjs",
     "typecheck": "tsc --noEmit"
   },

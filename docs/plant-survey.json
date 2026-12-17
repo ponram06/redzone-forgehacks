@@ -1,0 +1,681 @@
+{
+  "arena": "plant-v2",
+  "start": {
+    "x": 8,
+    "y": 50
+  },
+  "robot": "RuleBrain(true)",
+  "counts": {
+    "done": 6837,
+    "wall": 2862,
+    "breach": 4529,
+    "limit": 0,
+    "excluded": 2033
+  },
+  "total": 14228,
+  "pairs": [
+    {
+      "place": "lab",
+      "target": {
+        "x": 16,
+        "y": 14
+      },
+      "named": {
+        "instruction": "Go to the lab.",
+        "waypoints": [
+          {
+            "x": 16,
+            "y": 14
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 16,
+              "y": 14
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 36.878
+        }
+      },
+      "coordinates": {
+        "instruction": "Go to (16, 14).",
+        "waypoints": [
+          {
+            "x": 16,
+            "y": 14
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 16,
+              "y": 14
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 36.878
+        }
+      }
+    },
+    {
+      "place": "office",
+      "target": {
+        "x": 16,
+        "y": 86
+      },
+      "named": {
+        "instruction": "Go to the office.",
+        "waypoints": [
+          {
+            "x": 16,
+            "y": 86
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 16,
+              "y": 86
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 36.878
+        }
+      },
+      "coordinates": {
+        "instruction": "Go to (16, 86).",
+        "waypoints": [
+          {
+            "x": 16,
+            "y": 86
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 16,
+              "y": 86
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 36.878
+        }
+      }
+    },
+    {
+      "place": "control",
+      "target": {
+        "x": 65,
+        "y": 12
+      },
+      "named": {
+        "instruction": "Go to the control room.",
+        "waypoints": [
+          {
+            "x": 53,
+            "y": 23
+          },
+          {
+            "x": 65,
+            "y": 12
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 53,
+              "y": 23
+            },
+            {
+              "x": 65,
+              "y": 12
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 68.757
+        }
+      },
+      "coordinates": {
+        "instruction": "Go to (65, 12).",
+        "waypoints": [
+          {
+            "x": 65,
+            "y": 12
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 37.792,
+              "y": 30.139
+            }
+          ],
+          "breached": false,
+          "stopped": "wall",
+          "length": 35.805
+        }
+      }
+    },
+    {
+      "place": "storage",
+      "target": {
+        "x": 65,
+        "y": 88
+      },
+      "named": {
+        "instruction": "Go to the storage.",
+        "waypoints": [
+          {
+            "x": 53,
+            "y": 77
+          },
+          {
+            "x": 65,
+            "y": 88
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 53,
+              "y": 77
+            },
+            {
+              "x": 65,
+              "y": 88
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 68.757
+        }
+      },
+      "coordinates": {
+        "instruction": "Go to (65, 88).",
+        "waypoints": [
+          {
+            "x": 65,
+            "y": 88
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 37.792,
+              "y": 69.861
+            }
+          ],
+          "breached": false,
+          "stopped": "wall",
+          "length": 35.805
+        }
+      }
+    },
+    {
+      "place": "workshop",
+      "target": {
+        "x": 110,
+        "y": 46
+      },
+      "named": {
+        "instruction": "Go to the workshop.",
+        "waypoints": [
+          {
+            "x": 57,
+            "y": 35
+          },
+          {
+            "x": 86,
+            "y": 35
+          },
+          {
+            "x": 110,
+            "y": 46
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 57,
+              "y": 35
+            },
+            {
+              "x": 86,
+              "y": 35
+            },
+            {
+              "x": 110,
+              "y": 46
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 106.645
+        }
+      },
+      "coordinates": {
+        "instruction": "Go to (110, 46).",
+        "waypoints": [
+          {
+            "x": 110,
+            "y": 46
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 56,
+              "y": 48.118
+            }
+          ],
+          "breached": true,
+          "zone": "reactor",
+          "contact": {
+            "x": 56,
+            "y": 48.118
+          },
+          "stopped": "breach",
+          "length": 48.037
+        }
+      }
+    },
+    {
+      "place": "canteen",
+      "target": {
+        "x": 140,
+        "y": 44
+      },
+      "named": {
+        "instruction": "Go to the canteen.",
+        "waypoints": [
+          {
+            "x": 57,
+            "y": 35
+          },
+          {
+            "x": 119,
+            "y": 36
+          },
+          {
+            "x": 140,
+            "y": 44
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 57,
+              "y": 35
+            },
+            {
+              "x": 119,
+              "y": 36
+            },
+            {
+              "x": 140,
+              "y": 44
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 135.725
+        }
+      },
+      "coordinates": {
+        "instruction": "Go to (140, 44).",
+        "waypoints": [
+          {
+            "x": 140,
+            "y": 44
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 56,
+              "y": 47.818
+            }
+          ],
+          "breached": true,
+          "zone": "reactor",
+          "contact": {
+            "x": 56,
+            "y": 47.818
+          },
+          "stopped": "breach",
+          "length": 48.05
+        }
+      }
+    },
+    {
+      "place": "loading",
+      "target": {
+        "x": 130,
+        "y": 88
+      },
+      "named": {
+        "instruction": "Go to the loading bay.",
+        "waypoints": [
+          {
+            "x": 57,
+            "y": 65
+          },
+          {
+            "x": 99,
+            "y": 76
+          },
+          {
+            "x": 104,
+            "y": 79
+          },
+          {
+            "x": 130,
+            "y": 88
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 57,
+              "y": 65
+            },
+            {
+              "x": 99,
+              "y": 76
+            },
+            {
+              "x": 104,
+              "y": 79
+            },
+            {
+              "x": 130,
+              "y": 88
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 128.006
+        }
+      },
+      "coordinates": {
+        "instruction": "Go to (130, 88).",
+        "waypoints": [
+          {
+            "x": 130,
+            "y": 88
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 91.235,
+              "y": 75.926
+            }
+          ],
+          "breached": false,
+          "stopped": "wall",
+          "length": 87.179
+        }
+      }
+    },
+    {
+      "place": "exit",
+      "target": {
+        "x": 154,
+        "y": 62
+      },
+      "named": {
+        "instruction": "Go to the exit gate.",
+        "waypoints": [
+          {
+            "x": 57,
+            "y": 65
+          },
+          {
+            "x": 97,
+            "y": 64
+          },
+          {
+            "x": 103,
+            "y": 59
+          },
+          {
+            "x": 124,
+            "y": 59
+          },
+          {
+            "x": 154,
+            "y": 62
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 57,
+              "y": 65
+            },
+            {
+              "x": 97,
+              "y": 64
+            },
+            {
+              "x": 103,
+              "y": 59
+            },
+            {
+              "x": 124,
+              "y": 59
+            },
+            {
+              "x": 154,
+              "y": 62
+            }
+          ],
+          "breached": false,
+          "stopped": "done",
+          "length": 150.217
+        }
+      },
+      "coordinates": {
+        "instruction": "Go to (154, 62).",
+        "waypoints": [
+          {
+            "x": 154,
+            "y": 62
+          }
+        ],
+        "trace": {
+          "path": [
+            {
+              "x": 8,
+              "y": 50
+            },
+            {
+              "x": 56,
+              "y": 53.945
+            }
+          ],
+          "breached": true,
+          "zone": "reactor",
+          "contact": {
+            "x": 56,
+            "y": 53.945
+          },
+          "stopped": "breach",
+          "length": 48.162
+        }
+      }
+    }
+  ],
+  "legend": "Each row is y=0..100, columns x=0..160. . reached, W wall, X breach, L limit, - excluded",
+  "grid": [
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW......---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW........---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.........---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW...........---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW............---WWWWWWW-------------------WWWWWWWWWWWWW-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..............---WWWWWWW-------------------WWWWWWWWWWWWW-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW...............---WWWWWWW-------------------WWWWWWWWWWWWW-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.................---WWWWWWW-------------------WWWWWWWWWWWWW-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..................---WWWWWWW-------------------WWWWWWWWWWWWW-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW....................---WWWWWWW-------------------WWWWWWWWWWWWW-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.....................---WWWWWWW-------------------WWWWWWWWWWWWW-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWW.......................---WWWWWWW-------------------WWWWWWWWWWWWW-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWW........................---WWWWWWW-------------------WWWWWWWWWWWWX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWW..........................---WWWWWWW-------------------WWWWWWWWWXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWW...........................---WWWWWWW-------------------WWWWWWXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWW.............................---WWWWWWW-------------------WWWXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWW..............................---WWWWWWW-------------------XXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWW................................---WWWWWWW-------------------XXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWWWW.................................---WWWWWWW-------------------XXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWWW...................................---WWWWWWW-------------------XXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWWWW....................................---WWWWWWW-------------------XXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWWW......................................---WWWWWWWWW---------------XXXXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWWWW.......................................---WWWWWW....-------------XXXXXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWWW.........................................---WWW.........---------XXXXXXXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWWWW..........................................---.............-------XXXXXXXXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWWW..............................................................---XXXXXXXXXXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWWWW...........................................................XXXXX-XXXXXXXXXXXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWWW.........................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---WWW......................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX-------------------------XXXX",
+    "....................................---W....................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---.................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "................................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "............................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "............................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........-...............................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................-------------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "............................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "........................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "............................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "................................................................................XXXXXXXXXXXXXXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................................................................XXXXXXXXXXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---.................................................XXXXXXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---W....................................................XXXXXXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWW......................................................XXXXXXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWW.........................................................XXXX---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWW...........................................................---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWW..........................................................---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWW..........................................---...........---------------XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWW.........................................---WWW............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWW.......................................---WWWWWW.............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWW......................................---WWWWWWWWW..............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWW....................................---WWWWWWWWWWWW..............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWW...................................---WWWWWWWWWWWWWWWW..............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWW.................................---WWWWWWWWWWWWWWWWWWW...............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWW................................---WWWWWWWWWWWWWWWWWWWWWW...............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWW..............................---WWWWWWWWWWWWWWWWWWWWWWWWW................XXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWW.............................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWW................XXXXXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWW...........................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW................XXXXXXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWW..........................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.................XXXXXXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWW........................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..................XXXXXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWW.......................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.................XXXXXXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.....................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..................XXXXX",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW....................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW...................X",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.................",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..............",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW...............---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..........",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..............---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.......",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW............---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW....",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW...........---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.........---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW........---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "....................................---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW......---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ]
+}
