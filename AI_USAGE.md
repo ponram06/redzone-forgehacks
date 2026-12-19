@@ -4,7 +4,7 @@ This file records how AI tools were used to build RedZone, for the Best AI-Nativ
 
 ## ForgeHacks preparation, December 17
 
-Codex assisted with repository setup, planning, offline baseline evaluation, the coordinate survey and its map. The offline benchmarks use the original guarded rule robot and the unguarded training robot. Their results measure simulated routes and do not establish AI model performance.
+Codex assisted with repository setup, planning, offline baseline evaluation, the coordinate survey, its map and the offline report of eight recorded route pairs. The offline benchmarks use the original guarded rule robot and the unguarded training robot. Their results measure simulated routes and do not establish AI model performance.
 
 ## Original QoreChain build
 

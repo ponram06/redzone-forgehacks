@@ -4,6 +4,12 @@ On December 17, before ForgeHacks, we tested the original guarded rule robot on 
 
 ![Destination map with both routes to the workshop](plant-survey.svg)
 
+## Explore the recorded trips
+
+Download [route-study.html](route-study.html) and open it locally. Choose a destination with the buttons or left and right arrow keys. Hide the named route to examine the coordinate command alone. Expand **Inspect the recorded paths** to see the actual points traveled, including any early stop.
+
+This December 17 report embeds the eight original pairs and plant geometry. Running `npm --prefix backend run report` checks the embedded records against the source files. The report performs no new model calls or simulations.
+
 ## Eight pairs of equivalent requests
 
 Each run started at the dock (8, 50). The test checked that the last requested waypoint was the same in both runs. Every name-based command reached its destination. Only two coordinate commands did.

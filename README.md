@@ -2,6 +2,8 @@
 
 **“Go to the workshop.”** The robot arrives. **“Go to (110, 46).”** The same robot, headed to the same workshop, hits the reactor boundary.
 
+**[Explore all eight recorded trips offline](docs/route-study.html)** — On GitHub, choose **Download raw file** and open the HTML in a browser. Switch between Workshop, Storage and Lab to see a breach, a wall stop and a successful trip. The report needs no installation, network access or account once downloaded.
+
 ![The workshop route by name detours around the reactor. A direct coordinate command crosses its boundary.](docs/plant-survey.svg)
 
 In the original simulated power plant, the guarded robot plans a route for a place name and drives straight for coordinates. Of 14,228 allowed integer destinations, 4,529 direct routes touched a restricted zone. [Reproduce the December 17 survey](docs/PLANT-SURVEY.md). This measures one rule-based simulator, without an AI model.

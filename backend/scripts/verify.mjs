@@ -17,6 +17,7 @@ run("backend", "run", "typecheck");
 run("backend", "run", "baseline", "--", "--check");
 run("backend", "run", "baseline:practice", "--", "--check");
 run("backend", "run", "survey");
+run("backend", "run", "report");
 run("backend", "test");
 run("web", "run", "build");
 console.log("\nVerified both baselines and the plant survey, backend tests and the production web build.");
