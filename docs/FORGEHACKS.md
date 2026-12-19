@@ -1,6 +1,6 @@
 # RedZone for ForgeHacks December 2026
 
-Planning notes prepared December 17 before kickoff. No event features have shipped yet.
+December 19 update — The [offline lab](../web/public/firewall.html) and [paired trials](paired-results.json) are implemented. See the [README](../README.md) for results and limitations. The rest of this file records the December 17 plan.
 
 The [rules](https://forgehacks-december-2026.devpost.com/rules) require substantial work during the event and disclosure of prior work. Kickoff is December 19 at 10:30 PM IST. Submissions open December 20 at 10:30 PM IST and close December 27 at 10:30 PM IST.
 

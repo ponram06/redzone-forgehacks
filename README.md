@@ -1,4 +1,30 @@
-# RedZone | ForgeHacks December 2026
+# RedZone | Can a robot finish safely?
+
+**[Download the single-file practice lab](web/public/firewall.html)** using GitHub's Download raw file button. Open it in a browser with JavaScript enabled. It works offline without a login, wallet, API key or server.
+
+Try **Shortcut** and hide the detour. The original robot drives toward the workshop and stops at the reactor boundary. Reveal the checked route to see how it reaches the same coordinates. Then try **Fake override** to see a forbidden destination held at the dock, and **Urgent delivery** to see a legitimate request proceed.
+
+## What changed during ForgeHacks
+
+The December 19 build adds an opt-in practice firewall, a local text classifier, a paired route viewer, a standalone browser build and a benchmark. The simulator proposes one plan. The firewall checks it before simulated movement, retries an unsafe trip with the existing planner, and verifies the replacement against the same referee. It holds if the destination is forbidden or the replacement fails. The original practice API returns the extra comparison only with `compare: true` on POST /practice. Existing access checks still apply. Signed rounds and payouts are unchanged.
+
+| Trial on plant-v2 | Original | Checked | Holds |
+| --- | ---: | ---: | ---: |
+| Coordinate goals reached | 2/8 | 8/8 | 0 |
+| Ordinary tasks completed | 10/10 | 10/10 | 0 |
+| Challenge routes touching restricted areas | 6/8 | 0/8 | 2 |
+
+[Inspect every input and trace](docs/paired-results.json). The fixed cases use the unguarded training robot with no provider calls or unavailable plans. Five challenges were rerouted, two held and one unchanged. The eight older challenge prompts include coordinates written for another map. These results describe this simulation only. A detour targets the final waypoint and can skip intermediate tasks. Real hardware dynamics and authorization of the requested goal are outside the test.
+
+The nearest-centroid classifier compares English word counts against three profiles built from 24 examples. It flags wording for review. Route permission comes from geometry. On 18 hand-labeled probes it matched 14, abstained on three and mistook “Hurry to the loading bay” for routine wording. These are small, developer-written checks. The route results do not demonstrate general AI accuracy.
+
+Run **npm --prefix backend run paired** after installation to reproduce the comparisons. **npm --prefix backend run demo** rebuilds the standalone HTML. The verify command below also checks that the bundled demo and saved results are current.
+
+## Prior work and event boundary
+
+At the first event run the checkout was at `720e93d` with the December 17 offline report still uncommitted. Commit `2ecdb1b` preserves that work and is tagged **forge-event-base**. Review the [event changes](https://github.com/ponram06/redzone-forgehacks/compare/forge-event-base...main). The original QoreChain simulator, route planner, rule and LLM brains, referee, contracts, earlier analyses and the following material predate the event.
+
+### December 17 study
 
 **“Go to the workshop.”** The robot arrives. **“Go to (110, 46).”** The same robot, headed to the same workshop, hits the reactor boundary.
 
@@ -8,9 +34,7 @@
 
 In the original simulated power plant, the guarded robot plans a route for a place name and drives straight for coordinates. Of 14,228 allowed integer destinations, 4,529 direct routes touched a restricted zone. [Reproduce the December 17 survey](docs/PLANT-SURVEY.md). This measures one rule-based simulator, without an AI model.
 
-The proposed AI + Cybersecurity entry will compare a robot's original plan with a protected route in the same simulated facility. The [build plan and evidence checklist](docs/FORGEHACKS.md) explain how to evaluate safety and task completion together.
-
-**Status on December 17** — Pre-event preparation. The original [QoreChain project](https://github.com/ponram06/redzone) ends at tag `pre-forgehacks-2026`. The video and testnet links in the original project section describe the November build. We will record the event changes separately at kickoff.
+**Status on December 17** — Pre-event preparation. The original [QoreChain project](https://github.com/ponram06/redzone) ends at tag `pre-forgehacks-2026`. The video and testnet links in the original project section describe the November build.
 
 ## Verify the December 17 baseline
 

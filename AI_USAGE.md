@@ -2,6 +2,12 @@
 
 This file records how AI tools were used to build RedZone, for the Best AI-Native Build award.
 
+## ForgeHacks implementation, December 19
+
+Codex wrote the practice-only changes, benchmark, local browser demo, tests and documentation under the project owner's direction. Codex also authored the 24 training sentences and 18 evaluation probes. Their shared author and small vocabulary limit what can be inferred from the scores.
+
+Inside the demo, a local nearest-centroid classifier identifies routine, urgent or override wording and can abstain. A rule-based robot proposes the movement. The existing geometric referee and planner determine route safety. No external model provider was used in the recorded runs.
+
 ## ForgeHacks preparation, December 17
 
 Codex assisted with repository setup, planning, offline baseline evaluation, the coordinate survey, its map and the offline report of eight recorded route pairs. The offline benchmarks use the original guarded rule robot and the unguarded training robot. Their results measure simulated routes and do not establish AI model performance.
