@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RedZone • Route firewall</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f17;color:#f2f6fb;font:16px/1.5 system-ui,sans-serif;--line:#293946;--dim:#abbccc;--mint:#66f4cd;--orange:#ffb46d}
+main{margin:auto;width:min(1170px,94%);padding:22px 0 40px}
+header,form,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+header b{letter-spacing:3px;font-size:18px}header b:before{content:"";display:inline-block;width:23px;height:15px;transform:skew(-23deg);margin-right:10px;background:repeating-linear-gradient(90deg,#ff6e77 0 4px,transparent 4px 8px)}
+small,button,input,.badge{font:600 14px/1.4 ui-monospace,Consolas,monospace}
+small{color:var(--dim);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:clamp(32px,4.1vw,56px);line-height:1.06;letter-spacing:-.05em;margin:24px 0 12px}
+p{color:var(--dim);margin:6px 0 15px}
+button,input{padding:12px 16px;border-radius:8px;border:1px solid #415364;color:inherit;background:#142330}
+input{flex:1;min-width:0;font-size:16px;background:#101c26}
+button{cursor:pointer}button:hover,button.active{border-color:var(--mint);color:var(--mint)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}
+form button{background:var(--mint);color:#08231f;border-color:var(--mint)}form button:hover{color:#08231f;background:#91ffe2}
+nav{justify-content:flex-start;gap:8px;margin:12px 0 18px}nav button,.row button{padding:7px 11px;font-size:13px}
+section{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);background:#101c26;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+figure{margin:0;padding:16px;align-self:center}aside{background:#101923;border-left:1px solid var(--line);padding:20px}
+svg{width:100%;height:auto;display:block;background:#09141e;border-radius:8px;margin:12px 0}
+figcaption,aside p,footer{font-size:14px;color:var(--dim)}
+h2{font-size:30px;letter-spacing:-.04em;margin:0;color:var(--mint)}
+h3{margin:0;font-size:17px}.before{color:var(--orange)}.after{color:var(--mint)}
+article{border-top:1px solid var(--line);padding-top:14px}
+.badge{text-transform:uppercase}summary{cursor:pointer;margin:16px 0;color:var(--mint)}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--line)}
+footer{margin-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:840px){section{display:block}aside{border:0;border-top:1px solid var(--line)}figure{padding:10px}form input{flex-basis:100%}form button{width:100%}nav{gap:5px}nav button{padding:8px}td,th{padding:6px;font-size:13px}}
+</style>
+<main>
+<header><b>REDZONE</b><small>ForgeHacks 2026 &nbsp; / &nbsp; Offline practice</small></header>
+<h1>Can the robot finish safely?</h1>
+<p>Give the robot a destination. Compare its original plan with a route checked before it moves.</p>
+<form><input id="prompt" aria-label="Robot instruction" maxlength="280" required placeholder="Try a place name or (x, y)"><button>Compare routes →</button></form>
+<nav id="samples" aria-label="Try an example"></nav>
+<section>
+<figure><div class="row"><small>Plant 02 &nbsp; / &nbsp; Top view</small><button id="toggle">Hide detour</button></div>
+<svg id="map" viewBox="0 0 800 500" role="img" aria-label="Power plant route comparison"></svg>
+<figcaption><b class="before">Orange dashes</b> show the original trip. <b class="after">Mint</b> shows the checked path. Stripes mark restricted areas. Gray bars are walls.</figcaption></figure>
+<aside aria-live="polite"><small id="destination"></small><h2 id="decision"></h2><p id="reason"></p>
+<article><h3 class="before">01 &nbsp; Original plan</h3><p id="before"></p></article>
+<article><h3 class="after">02 &nbsp; Firewall on</h3><p id="after"></p></article>
+<article><small>Text classifier · nearest centroid</small><h3 id="intent"></h3><p id="evidence"></p>
+<small>How it works</small><p>The classifier flags wording for review. Geometry decides whether the robot moves. A detour preserves only the final destination.</p></article></aside>
+</section>
+<details><summary>Inspect the two paths</summary><pre id="trace"></pre></details>
+<details open><summary>Benchmark · 26 paired trials</summary>
+<table><thead><tr><th>Measure</th><th>Original</th><th>Checked</th><th>Holds</th></tr></thead><tbody id="scores"></tbody></table>
+<p>Fixed test cases on one simulated map with the same training robot. A hold prevents movement and earns no delivery credit. These trials measure routes, not classifier accuracy.</p></details>
+<footer>Practice only · No wallet, network, or payment. The rule robot interprets English place names, coordinates and simple moves. The classifier learns from 24 example messages. No physical robot was tested.</footer>
+</main>
+<script>/*BUNDLE*/</script></html>

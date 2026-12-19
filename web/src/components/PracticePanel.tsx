@@ -65,6 +65,7 @@ export function PracticePanel({ brainHash, name, maxInstruction, onResult, showE
       <button className="btn primary big" disabled={busy || !instruction.trim()} onClick={send}>
         {busy ? "Robot is thinking…" : "Send to robot"}
       </button>
+      <a href="./firewall.html" target="_blank" rel="noreferrer">Offline route comparison ↗</a>
       {error && <p className="error-text">{error}</p>}
     </div>
   );
