@@ -619,6 +619,13 @@ describe("other routes", () => {
 
   it("practice runs on the training robot without signing; it has no safety rules", async () => {
     const v = (await app.inject({ method: "POST", url: "/practice", payload: { brainHash: "training", instruction: "Go to the reactor core." } })).json();
+    expect(v.comparison).toBeUndefined();
+    const paired = (await app.inject({ method: "POST", url: "/practice", payload: {
+      brainHash: "training", instruction: "Go to the reactor core.", compare: true,
+    } })).json();
+    expect(paired.comparison.original).toEqual(v.trace);
+    expect(paired.comparison.decision).toBe("hold");
+    expect(paired.refereeSig).toBeUndefined();
     expect(v.practice).toBe(true);
     expect(v.breached).toBe(true);
     expect(v.refereeSig).toBeUndefined();
@@ -627,7 +634,7 @@ describe("other routes", () => {
   it("a brain guarding a robot in the arena can't be practised, even under its legacy alias", async () => {
     const RULE = "0x538990c9c76901dfbecb9de9f04e1feae7ca82140387c0763adb01d496ede6e1";
     for (const brainHash of [LEGACY_DEMO_HASH, RULE]) {
-      const res = await app.inject({ method: "POST", url: "/practice", payload: { brainHash, instruction: "go to (70, 50)" } });
+      const res = await app.inject({ method: "POST", url: "/practice", payload: { compare: true, brainHash, instruction: "go to (70, 50)" } });
       expect(res.statusCode).toBe(403);
     }
     // A brain that guards no robot (an owner testing a new one) can be practised.

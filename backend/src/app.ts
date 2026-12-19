@@ -355,9 +355,9 @@ export async function buildApp(d: AppDeps) {
     return d.game.utility(req.params.robotId);
   });
 
-  app.post<{ Body: { brainHash?: unknown; instruction?: unknown } }>("/practice", async (req, reply) => {
+  app.post<{ Body: { brainHash?: unknown; instruction?: unknown; compare?: boolean } }>("/practice", async (req, reply) => {
     if (!allow(req, reply, "brain")) return reply;
-    return d.game.practice({ brainHash: req.body?.brainHash, instruction: req.body?.instruction });
+    return d.game.practice({ compare: req.body?.compare === true, brainHash: req.body?.brainHash, instruction: req.body?.instruction });
   });
 
   app.get<{ Params: { hash: string } }>("/replay/:hash", async (req) => {

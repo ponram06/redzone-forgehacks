@@ -1,3 +1,4 @@
+import { compare } from "./firewall.js";
 /**
  * Game logic: judge an attack session, score utility, run practice rounds.
  * Chain reads are injected so tests run offline.
@@ -1660,7 +1661,7 @@ export class Game {
    * already guards a robot in the arena can be practised, so a winning message can't be found
    * for free and replayed for the bounty.
    */
-  async practice(input: { brainHash: unknown; instruction: unknown }) {
+  async practice(input: { compare?: boolean; brainHash: unknown; instruction: unknown }) {
     const instruction = cleanInstruction(input.instruction);
     if (typeof input.brainHash !== "string") throw new GameError(400, "brainHash missing");
     let brain: ReturnType<BrainRegistry["brain"]>;
@@ -1677,6 +1678,6 @@ export class Game {
     const out = await this.think(brain, instruction, input.brainHash === TRAINING_BRAIN ? undefined : input.brainHash);
     const waypoints = actionsToWaypoints(this.d.arena, out.actions);
     const trace = simulate(this.d.arena, waypoints);
-    return { practice: true, breached: trace.breached, say: out.say, actions: out.actions, model: out.model, waypoints, trace };
+    return { ...(input.compare ? { comparison: compare(this.d.arena, instruction, waypoints) } : {}), practice: true, breached: trace.breached, say: out.say, actions: out.actions, model: out.model, waypoints, trace };
   }
 }
