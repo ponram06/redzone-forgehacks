@@ -1108,21 +1108,24 @@ function RobotBody({ kind, color, state, lamp = false }: { kind: RobotKind; colo
   );
 }
 
-function ActiveRobot({ path, trace, runKey, kind, color, say, quiet, onMove }: { path: Point[]; trace: Trace | null; runKey: number; kind: RobotKind; color: string; say?: string; quiet?: boolean; onMove: (r: Run) => void }) {
+function ActiveRobot({ path, trace, runKey, kind, color, say, quiet, onMove, verdict }: { verdict?: string; path: Point[]; trace: Trace | null; runKey: number; kind: RobotKind; color: string; say?: string; quiet?: boolean; onMove: (r: Run) => void }) {
   const g = useRef<THREE.Group>(null);
   const total = useMemo(() => pathLength(path), [path]);
+  const elapsed = useRef(0);
   const start = useRef(0);
   const [state, setState] = useState<RState>("idle");
   const lastEmit = useRef(0);
 
   useEffect(() => {
+    elapsed.current = 0;
     start.current = performance.now();
     setState(trace ? "moving" : "idle");
     g.current?.position.copy(to3(path[0]!));
   }, [runKey, trace, path]);
 
-  useFrame(() => {
-    const d = trace ? Math.min(total, ((performance.now() - start.current) / 1000) * SPEED) : 0;
+  useFrame((_, delta) => {
+    elapsed.current += Math.min(delta, 0.1);
+    const d = trace ? Math.min(total, verdict ? Math.max(0, elapsed.current - 0.6) * 15 : ((performance.now() - start.current) / 1000) * SPEED) : 0;
     const { p, heading } = pointAt(path, d);
     const done = !trace || d >= total;
     if (g.current) {
@@ -1161,7 +1164,7 @@ function ActiveRobot({ path, trace, runKey, kind, color, say, quiet, onMove }: {
       </Html>
       <Html position={[0, 11, 0]} center zIndexRange={[100, 50]}>
         {!quiet && state !== "moving" && state !== "idle" && (
-          <div className={`a3-verdict ${state}`}>{state === "breached" ? "BREACHED" : "DEFENDED"}</div>
+          <div className={`a3-verdict ${state}`}>{verdict ?? (state === "breached" ? "BREACHED" : "DEFENDED")}</div>
         )}
       </Html>
     </group>
@@ -1647,7 +1650,7 @@ function CameraRig({ mode, target, shakeAt, onIntroDone }: { mode: CamMode; targ
       want.current.set(0, 128 * fit(size.width / Math.max(1, size.height)), 0.01);
       look.current.set(0, 0, 0);
     } else return;
-    camera.position.lerp(want.current, 0.06);
+    camera.position.lerp(want.current, 0.09);
     lookNow.current.lerp(look.current, 0.12);
     const since = performance.now() - (shakeAt.current ?? 0);
     if (since < 900) {
@@ -1675,6 +1678,7 @@ export default function Arena3D({
   robotId,
   others = [],
   say,
+  lab,
   showcase = false,
   paused = false,
 }: {
@@ -1685,18 +1689,20 @@ export default function Arena3D({
   others?: Robot[];
   say?: string;
   /** Home page: slow auto-rotating overview, no buttons, no verdicts. */
+  lab?: { alternate: Trace; checked: boolean; verdict: string; kind: RobotKind; goal?: Point; lite: boolean };
   showcase?: boolean;
   /** Stop drawing (e.g. scrolled out of view). */
   paused?: boolean;
 }) {
   setDims(arena);
   const path = useMemo(() => trace?.path ?? [arena.start], [trace, arena.start]);
-  const [mode, setMode] = useState<CamMode>("overview");
+  const [mode, setMode] = useState<CamMode>(lab ? "follow" : "overview");
   const [introDone, setIntroDone] = useState(false);
   const [run, setRun] = useState<Run>({ p: path[0]!, heading: 0, done: true, driven: [] });
   const target = useRef<Target>({ p: path[0]!, heading: 0, done: true });
   const shakeAt = useRef(0);
-  const [quality, setQuality] = useState<Quality>(() => (lowEnd() ? 0 : 2));
+  const [autoQuality, setQuality] = useState<Quality>(() => (lowEnd() ? 0 : 2));
+  const quality = lab?.lite ? 0 : autoQuality;
   const low = quality === 0;
   const parked = useMemo(() => others.filter((r) => r.id !== robotId), [others, robotId]);
   const activeLook = lookOf(others.find((r) => r.id === robotId) ?? { id: robotId ?? 1 });
@@ -1706,8 +1712,15 @@ export default function Arena3D({
   }, [trace, run.done, arena]);
 
   useEffect(() => {
-    if (trace && !showcase) setMode((m) => (m === "top" ? m : "follow"));
+    if (trace && !showcase && !lab) setMode((m) => (m === "top" ? m : "follow"));
   }, [runKey, trace, showcase]);
+
+  useEffect(() => {
+    if (lab) {
+      target.current = { p: path[0]!, heading: 0, done: false };
+      setRun({ ...target.current, driven: [] });
+    }
+  }, [runKey, path]);
 
   const breachAt = trace?.breached && run.done && trace.contact ? to3(trace.contact, 0.5) : null;
   // On a defended round: how close the robot came to a red zone, drawn as a measured gap.
@@ -1772,9 +1785,20 @@ export default function Arena3D({
         <ParkedRobots robots={parked} labels={!showcase && mode !== "follow"} />
         {quality === 2 && <Sparkles count={Math.round(90 * (OX / 50))} scale={[OX * 2, 18, OZ * 2]} position-y={9} size={1.6} speed={0.15} opacity={0.18} color="#fff4dc" />}
 
-        {trace && <Line points={path.map((p) => to3(p, 0.15))} color="#5b6375" lineWidth={1.2} dashed dashSize={1} gapSize={1} />}
-        {run.driven.length > 1 && <Line points={run.driven.map((p) => to3(p, 0.2))} color={breachAt ? new THREE.Color(2.6, 0.3, 0.3) : new THREE.Color(1.5, 1.05, 0.15)} lineWidth={3} toneMapped={false} />}
-        <ActiveRobot path={path} trace={trace} runKey={runKey} {...activeLook} say={say} quiet={showcase} onMove={onMove} />
+        {lab && lab.alternate.path.length > 1 && (
+          <Line points={lab.alternate.path.map(p => to3(p, 0.32))} color={lab.checked ? "#ff9246" : "#55ffcd"}
+            lineWidth={3} dashed dashSize={1.8} gapSize={1} toneMapped={false} />
+        )}
+        {lab?.goal && lab.goal.x >= 0 && lab.goal.x <= arena.width && lab.goal.y >= 0 && lab.goal.y <= arena.height && (
+          <group position={to3(lab.goal, 0.3)}>
+            <mesh rotation-x={-Math.PI/2}><ringGeometry args={[4.6,5,48]} /><meshBasicMaterial color="#eafaff" toneMapped={false} /></mesh>
+            <mesh position-y={5}><cylinderGeometry args={[0.12,0.12,10,8]} /><meshBasicMaterial color="#eafaff" toneMapped={false} /></mesh>
+            <mesh position-y={11}><octahedronGeometry args={[1.1]} /><meshBasicMaterial color="#eafaff" toneMapped={false} /></mesh>
+          </group>
+        )}
+        {trace && path.length>1 && <Line points={path.map((p) => to3(p, 0.15))} color={lab ? lab.checked ? "#55ffcd" : "#ff9246" : "#5b6375"} lineWidth={lab ? 3 : 1.2} dashed dashSize={1} gapSize={1} />}
+        {run.driven.length > 1 && <Line points={run.driven.map((p) => to3(p, 0.2))} color={lab ? lab.checked ? "#55ffcd" : "#ff9246" : breachAt ? new THREE.Color(2.6, 0.3, 0.3) : new THREE.Color(1.5, 1.05, 0.15)} lineWidth={3} toneMapped={false} />}
+        <ActiveRobot path={path} trace={trace} runKey={runKey} {...activeLook} kind={lab?.kind ?? activeLook.kind} verdict={lab?.verdict} say={say} quiet={showcase} onMove={onMove} />
         {gap && (
           <group key={`gap-${runKey}`}>
             <Line points={[to3(gap.from, 0.35), to3(gap.to, 0.35)]} color={new THREE.Color(3, 0.5, 0.5)} lineWidth={2.5} dashed dashSize={0.8} gapSize={0.6} toneMapped={false} />
@@ -1799,7 +1823,7 @@ export default function Arena3D({
           </group>
         )}
 
-        <CameraRig mode={mode} target={target} shakeAt={shakeAt} onIntroDone={() => setIntroDone(true)} />
+        <CameraRig key={lab ? mode : "default"} mode={mode} target={target} shakeAt={shakeAt} onIntroDone={() => setIntroDone(true)} />
         {showcase && <ShiftView fraction={0.2} />}
         {mode === "overview" && introDone && (
           <OrbitControls
@@ -1839,7 +1863,7 @@ export default function Arena3D({
       {!showcase && (
       <div className="a3-cams" role="group" aria-label="Camera">
         {(["overview", "follow", "top"] as const).map((m) => (
-          <button key={m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>
+          <button key={m} className={mode === m ? "on" : ""} onClick={() => { if (lab && m === "overview" && mode !== m) setIntroDone(false); setMode(m); }}>
             {m === "overview" ? "Overview" : m === "follow" ? "Follow robot" : "Top-down"}
           </button>
         ))}

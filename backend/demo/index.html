@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>RedZone • Route firewall</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080f17;color:#f2f6fb;font:16px/1.5 system-ui,sans-serif;--line:#293946;--dim:#abbccc;--mint:#66f4cd;--orange:#ffb46d}
@@ -20,7 +20,7 @@ form button{background:var(--mint);color:#08231f;border-color:var(--mint)}form b
 nav{justify-content:flex-start;gap:8px;margin:12px 0 18px}nav button,.row button{padding:7px 11px;font-size:13px}
 section{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);background:#101c26;border:1px solid var(--line);border-radius:15px;overflow:hidden}
 figure{margin:0;padding:16px;align-self:center}aside{background:#101923;border-left:1px solid var(--line);padding:20px}
-svg{width:100%;height:auto;display:block;background:#09141e;border-radius:8px;margin:12px 0}
+
 figcaption,aside p,footer{font-size:14px;color:var(--dim)}
 h2{font-size:30px;letter-spacing:-.04em;margin:0;color:var(--mint)}
 h3{margin:0;font-size:17px}.before{color:var(--orange)}.after{color:var(--mint)}
@@ -29,17 +29,37 @@ article{border-top:1px solid var(--line);padding-top:14px}
 table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--line)}
 footer{margin-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:840px){section{display:block}aside{border:0;border-top:1px solid var(--line)}figure{padding:10px}form input{flex-basis:100%}form button{width:100%}nav{gap:5px}nav button{padding:8px}td,th{padding:6px;font-size:13px}}
+
+main{width:min(1580px,96%);padding-top:12px}header{padding-bottom:10px}h1{font-size:29px;letter-spacing:-.025em;margin:12px 0}
+section{grid-template-columns:minmax(0,1fr) 328px}
+#stage{min-width:0;display:flex;flex-direction:column;background:#0a111a}
+#stage:fullscreen{width:100%;height:100%}
+#stage:fullscreen .arena3d{min-height:0}
+.arena3d{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:clamp(480px,60vh,880px);background:#0b0c10}
+.controls,.under{padding:10px 13px}.under{font:13px system-ui;color:#dbe8ed}
+.group,.a3-cams{display:flex;gap:5px}
+select,.a3-cams button{border:1px solid #3a4857;background:#0b141ff2;color:#fff;border-radius:6px;padding:7px 10px;font:600 13px system-ui}
+.a3-cams{position:absolute;top:12px;left:12px;z-index:120}
+.a3-cams button.on,button[aria-pressed=true]{background:var(--mint);color:#071e1c;border-color:var(--mint)}
+button.original[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+.a3-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:#070c14cc;color:white;white-space:nowrap;font-size:12px;padding:6px 12px;border-radius:9px;pointer-events:none}
+.a3-tag,.a3-verdict{pointer-events:none;white-space:nowrap;font:600 11px Consolas,monospace;background:#06111ddb;color:white;border-radius:4px;padding:3px 6px;border:1px solid #b0bfcc66}
+.a3-tag.danger,.a3-tag.gap{color:#ff9696}
+.a3-verdict{background:var(--mint);color:#07111b;font-size:14px;letter-spacing:2px;padding:6px 12px}
+.a3-verdict.breached{background:#ff535a;box-shadow:0 0 23px #f33542a1}
+.arena3d.alarm:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 64px #ff20204a;pointer-events:none}
+nav{margin:8px 0 14px}aside{padding:16px}article{padding-top:10px}
+@media(max-width:950px){section{display:block}.arena3d{min-height:52vh}aside{border:0}.controls,.under{padding:9px}.a3-cams button,.row button{font-size:12px;padding:7px}.a3-cams{top:8px;left:8px}}
+@media(max-width:600px){nav{flex-wrap:wrap}nav button{white-space:nowrap}h1{font-size:22px}form input{flex-basis:55%;padding:10px 6px;font-size:14px}form button{width:auto;padding:10px;font-size:12px}.arena3d{min-height:375px}select{width:100%}.controls .group{width:100%}.controls button{flex:auto;padding:7px 5px}.a3-verdict{font-size:11px;letter-spacing:0;padding:3px 5px}}
 </style>
 <main>
-<header><b>REDZONE</b><small>ForgeHacks 2026 &nbsp; / &nbsp; Offline practice</small></header>
-<h1>Can the robot finish safely?</h1>
-<p>Give the robot a destination. Compare its original plan with a route checked before it moves.</p>
-<form><input id="prompt" aria-label="Robot instruction" maxlength="280" required placeholder="Try a place name or (x, y)"><button>Compare routes →</button></form>
+<header><b>REDZONE</b><small>ForgeHacks 2026 &nbsp; / &nbsp; 3D SIMULATOR</small></header>
+<h1>Route firewall <small> / Plant 02</small></h1>
+
+<form><input id="prompt" aria-label="Robot instruction" maxlength="280" required placeholder="Try a place name or (x, y)"><button>Run trial →</button></form>
 <nav id="samples" aria-label="Try an example"></nav>
 <section>
-<figure><div class="row"><small>Plant 02 &nbsp; / &nbsp; Top view</small><button id="toggle">Hide detour</button></div>
-<svg id="map" viewBox="0 0 800 500" role="img" aria-label="Power plant route comparison"></svg>
-<figcaption><b class="before">Orange dashes</b> show the original trip. <b class="after">Mint</b> shows the checked path. Stripes mark restricted areas. Gray bars are walls.</figcaption></figure>
+<div id="stage"><p>Loading the 3D power plant…</p></div>
 <aside aria-live="polite"><small id="destination"></small><h2 id="decision"></h2><p id="reason"></p>
 <article><h3 class="before">01 &nbsp; Original plan</h3><p id="before"></p></article>
 <article><h3 class="after">02 &nbsp; Firewall on</h3><p id="after"></p></article>
