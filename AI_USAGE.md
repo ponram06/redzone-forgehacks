@@ -2,6 +2,10 @@
 
 This file records how AI tools were used to build RedZone, for the Best AI-Native Build award.
 
+## 3D practice lab, December 20
+
+Codex integrated the existing RedZone Three.js arena into the offline firewall viewer, added replay controls and route overlays, and recorded the local simulation with synthetic narration. The 3D plant and six robot models predate ForgeHacks.
+
 ## ForgeHacks implementation, December 19
 
 Codex wrote the practice-only changes, benchmark, local browser demo, tests and documentation under the project owner's direction. Codex also authored the 24 training sentences and 18 evaluation probes. Their shared author and small vocabulary limit what can be inferred from the scores.

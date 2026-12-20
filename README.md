@@ -1,8 +1,12 @@
 # RedZone | Can a robot finish safely?
 
-**[Download the single-file practice lab](web/public/firewall.html)** using GitHub's Download raw file button. Open it in a browser with JavaScript enabled. It works offline without a login, wallet, API key or server.
+**[Download the single-file practice lab](web/public/firewall.html)** using GitHub's Download raw file button. Open it in a browser with JavaScript and WebGL 2 enabled. For slower devices, select **Low power**. It works offline without a login, wallet, API key or server.
 
-Try **Shortcut** and hide the detour. The original robot drives toward the workshop and stops at the reactor boundary. Reveal the checked route to see how it reaches the same coordinates. Then try **Fake override** to see a forbidden destination held at the dock, and **Urgent delivery** to see a legitimate request proceed.
+Try **Shortcut**, then select **Original** to ride behind the robot as it reaches the reactor boundary. Select **Firewall on** to drive the detour to the workshop. Switch to **Overview** to orbit and zoom, or **Top-down** to inspect both paths. **Fake override** keeps the protected robot at the dock. **Urgent delivery** lets a legitimate request proceed.
+
+![3D chase camera following the checked route past the reactor](docs/forge-3d.jpg)
+
+The December 20 revision reuses RedZone’s existing Three.js power plant, robot bodies and cameras. New work connects the practice firewall to the 3D renderer, overlays both traces, marks the goal and lets you switch between the two runs. The robot selector changes appearance only. The referee still checks a point traveling on a 2D floor plan. The 3D bodies do not model robot width, momentum or physical collisions.
 
 ## What changed during ForgeHacks
 
