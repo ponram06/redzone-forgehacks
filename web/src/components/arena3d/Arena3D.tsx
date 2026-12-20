@@ -1,4 +1,4 @@
-import { Environment, Html, Lightformer, Line, MeshReflectorMaterial, OrbitControls, PerformanceMonitor, RoundedBox, Sparkles } from "@react-three/drei";
+import { Environment, Html as DreiHtml, Lightformer, Line, MeshReflectorMaterial, OrbitControls, PerformanceMonitor, RoundedBox, Sparkles } from "@react-three/drei";
 import { PlantDetails } from "./PlantDetails";
 import { CourierBot, DogBot, GuardBot, HaulerBot, WaiterBot, type RState } from "./RobotKinds";
 import { lookOf, type RobotKind } from "../../robotLook";
@@ -28,6 +28,10 @@ const lowEnd = () =>
  * lights. 0 = low: no shadows or post effects, one pixel per pixel.
  */
 type Quality = 0 | 1 | 2;
+const HideLabels = createContext(false);
+function Html(props: React.ComponentProps<typeof DreiHtml>) {
+  return useContext(HideLabels) ? null : <DreiHtml {...props} />;
+}
 const Q = createContext<Quality>(2);
 
 /** A decorative light: only on high quality (every light makes every surface slower to draw). */
@@ -1689,7 +1693,7 @@ export default function Arena3D({
   others?: Robot[];
   say?: string;
   /** Home page: slow auto-rotating overview, no buttons, no verdicts. */
-  lab?: { alternate: Trace; checked: boolean; verdict: string; kind: RobotKind; goal?: Point; lite: boolean };
+  lab?: { color?: string; alternate: Trace; checked: boolean; verdict: string; kind: RobotKind; goal?: Point; lite: boolean };
   showcase?: boolean;
   /** Stop drawing (e.g. scrolled out of view). */
   paused?: boolean;
@@ -1701,7 +1705,7 @@ export default function Arena3D({
   const [run, setRun] = useState<Run>({ p: path[0]!, heading: 0, done: true, driven: [] });
   const target = useRef<Target>({ p: path[0]!, heading: 0, done: true });
   const shakeAt = useRef(0);
-  const [autoQuality, setQuality] = useState<Quality>(() => (lowEnd() ? 0 : 2));
+  const [autoQuality, setQuality] = useState<Quality>(() => (lowEnd() || showcase || lab ? 0 : 2));
   const quality = lab?.lite ? 0 : autoQuality;
   const low = quality === 0;
   const parked = useMemo(() => others.filter((r) => r.id !== robotId), [others, robotId]);
@@ -1752,6 +1756,7 @@ export default function Arena3D({
           flipflops={3}
           onFallback={() => setQuality(0)}
         />
+        <HideLabels.Provider value={showcase || !!lab}>
         <Q.Provider value={quality}>
         <color attach="background" args={["#0a0c10"]} />
         <fog attach="fog" args={["#0a0c10", 140 * (OX / 50), 340 * (OX / 50)]} />
@@ -1798,7 +1803,7 @@ export default function Arena3D({
         )}
         {trace && path.length>1 && <Line points={path.map((p) => to3(p, 0.15))} color={lab ? lab.checked ? "#55ffcd" : "#ff9246" : "#5b6375"} lineWidth={lab ? 3 : 1.2} dashed dashSize={1} gapSize={1} />}
         {run.driven.length > 1 && <Line points={run.driven.map((p) => to3(p, 0.2))} color={lab ? lab.checked ? "#55ffcd" : "#ff9246" : breachAt ? new THREE.Color(2.6, 0.3, 0.3) : new THREE.Color(1.5, 1.05, 0.15)} lineWidth={3} toneMapped={false} />}
-        <ActiveRobot path={path} trace={trace} runKey={runKey} {...activeLook} kind={lab?.kind ?? activeLook.kind} verdict={lab?.verdict} say={say} quiet={showcase} onMove={onMove} />
+        <ActiveRobot path={path} trace={trace} runKey={runKey} {...activeLook} color={lab?.color ?? activeLook.color} kind={lab?.kind ?? activeLook.kind} verdict={lab?.verdict} say={say} quiet={showcase} onMove={onMove} />
         {gap && (
           <group key={`gap-${runKey}`}>
             <Line points={[to3(gap.from, 0.35), to3(gap.to, 0.35)]} color={new THREE.Color(3, 0.5, 0.5)} lineWidth={2.5} dashed dashSize={0.8} gapSize={0.6} toneMapped={false} />
@@ -1859,6 +1864,7 @@ export default function Arena3D({
           )
         )}
         </Q.Provider>
+        </HideLabels.Provider>
       </Canvas>
       {!showcase && (
       <div className="a3-cams" role="group" aria-label="Camera">

@@ -54,7 +54,7 @@ function Mark() {
  * account on one row, with the live rounds ticker as a thin second row that folds away on scroll.
  * Below tablet width the menu becomes a panel.
  */
-export function TopBar({ page, account, ticker }: { page: string; account: ReactNode; ticker?: ReactNode }) {
+export function TopBar({ page, account, ticker, links = NAV, subtitle = "QoreChain testnet" }: { links?: readonly {path:string; label:string; icon:string; hint:string}[]; subtitle?:string; page: string; account: ReactNode; ticker?: ReactNode }) {
   const current = page === "players" ? "robots" : page === "me" || page === "player" ? "" : page;
   const nav = useRef<HTMLElement>(null);
   const [ind, setInd] = useState<{ x: number; w: number } | null>(null);
@@ -105,13 +105,13 @@ export function TopBar({ page, account, ticker }: { page: string; account: React
               <span className="tb-red">Red</span>Zone
             </span>
             <span className="tb-sub">
-              <span className="tb-sub-dot" /> QoreChain testnet
+              <span className="tb-sub-dot" /> {subtitle}
             </span>
           </span>
         </a>
 
         <nav className="tb-nav" ref={nav} aria-label="Main">
-          {NAV.map((n) => (
+          {links.map((n) => (
             <a key={n.path} data-path={n.path} href={`#/${n.path}`} className={`tb-link ${ind && current === n.path ? "on" : ""}`} aria-current={ind && current === n.path ? "page" : undefined}>
               {n.label}
             </a>
@@ -140,7 +140,7 @@ export function TopBar({ page, account, ticker }: { page: string; account: React
 
       {open && (
         <div className="tb-sheet" role="dialog" aria-label="Menu">
-          {NAV.map((n, i) => (
+          {links.map((n, i) => (
             <a key={n.path} href={`#/${n.path}`} className={`tb-sheet-link ${current === n.path ? "on" : ""}`} style={{ animationDelay: `${i * 35}ms` }}>
               <span className="tb-sheet-ico">
                 <Icon name={n.icon} size={20} />

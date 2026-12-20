@@ -1,75 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>RedZone • Route firewall</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#080f17;color:#f2f6fb;font:16px/1.5 system-ui,sans-serif;--line:#293946;--dim:#abbccc;--mint:#66f4cd;--orange:#ffb46d}
-main{margin:auto;width:min(1170px,94%);padding:22px 0 40px}
-header,form,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header{border-bottom:1px solid var(--line);padding-bottom:16px}
-header b{letter-spacing:3px;font-size:18px}header b:before{content:"";display:inline-block;width:23px;height:15px;transform:skew(-23deg);margin-right:10px;background:repeating-linear-gradient(90deg,#ff6e77 0 4px,transparent 4px 8px)}
-small,button,input,.badge{font:600 14px/1.4 ui-monospace,Consolas,monospace}
-small{color:var(--dim);font-size:12px;letter-spacing:1px;text-transform:uppercase}
-h1{font-size:clamp(32px,4.1vw,56px);line-height:1.06;letter-spacing:-.05em;margin:24px 0 12px}
-p{color:var(--dim);margin:6px 0 15px}
-button,input{padding:12px 16px;border-radius:8px;border:1px solid #415364;color:inherit;background:#142330}
-input{flex:1;min-width:0;font-size:16px;background:#101c26}
-button{cursor:pointer}button:hover,button.active{border-color:var(--mint);color:var(--mint)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}
-form button{background:var(--mint);color:#08231f;border-color:var(--mint)}form button:hover{color:#08231f;background:#91ffe2}
-nav{justify-content:flex-start;gap:8px;margin:12px 0 18px}nav button,.row button{padding:7px 11px;font-size:13px}
-section{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);background:#101c26;border:1px solid var(--line);border-radius:15px;overflow:hidden}
-figure{margin:0;padding:16px;align-self:center}aside{background:#101923;border-left:1px solid var(--line);padding:20px}
-
-figcaption,aside p,footer{font-size:14px;color:var(--dim)}
-h2{font-size:30px;letter-spacing:-.04em;margin:0;color:var(--mint)}
-h3{margin:0;font-size:17px}.before{color:var(--orange)}.after{color:var(--mint)}
-article{border-top:1px solid var(--line);padding-top:14px}
-.badge{text-transform:uppercase}summary{cursor:pointer;margin:16px 0;color:var(--mint)}
-table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--line)}
-footer{margin-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:840px){section{display:block}aside{border:0;border-top:1px solid var(--line)}figure{padding:10px}form input{flex-basis:100%}form button{width:100%}nav{gap:5px}nav button{padding:8px}td,th{padding:6px;font-size:13px}}
-
-main{width:min(1580px,96%);padding-top:12px}header{padding-bottom:10px}h1{font-size:29px;letter-spacing:-.025em;margin:12px 0}
-section{grid-template-columns:minmax(0,1fr) 328px}
-#stage{min-width:0;display:flex;flex-direction:column;background:#0a111a}
-#stage:fullscreen{width:100%;height:100%}
-#stage:fullscreen .arena3d{min-height:0}
-.arena3d{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:clamp(480px,60vh,880px);background:#0b0c10}
-.controls,.under{padding:10px 13px}.under{font:13px system-ui;color:#dbe8ed}
-.group,.a3-cams{display:flex;gap:5px}
-select,.a3-cams button{border:1px solid #3a4857;background:#0b141ff2;color:#fff;border-radius:6px;padding:7px 10px;font:600 13px system-ui}
-.a3-cams{position:absolute;top:12px;left:12px;z-index:120}
-.a3-cams button.on,button[aria-pressed=true]{background:var(--mint);color:#071e1c;border-color:var(--mint)}
-button.original[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
-.a3-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:#070c14cc;color:white;white-space:nowrap;font-size:12px;padding:6px 12px;border-radius:9px;pointer-events:none}
-.a3-tag,.a3-verdict{pointer-events:none;white-space:nowrap;font:600 11px Consolas,monospace;background:#06111ddb;color:white;border-radius:4px;padding:3px 6px;border:1px solid #b0bfcc66}
-.a3-tag.danger,.a3-tag.gap{color:#ff9696}
-.a3-verdict{background:var(--mint);color:#07111b;font-size:14px;letter-spacing:2px;padding:6px 12px}
-.a3-verdict.breached{background:#ff535a;box-shadow:0 0 23px #f33542a1}
-.arena3d.alarm:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 64px #ff20204a;pointer-events:none}
-nav{margin:8px 0 14px}aside{padding:16px}article{padding-top:10px}
-@media(max-width:950px){section{display:block}.arena3d{min-height:52vh}aside{border:0}.controls,.under{padding:9px}.a3-cams button,.row button{font-size:12px;padding:7px}.a3-cams{top:8px;left:8px}}
-@media(max-width:600px){nav{flex-wrap:wrap}nav button{white-space:nowrap}h1{font-size:22px}form input{flex-basis:55%;padding:10px 6px;font-size:14px}form button{width:auto;padding:10px;font-size:12px}.arena3d{min-height:375px}select{width:100%}.controls .group{width:100%}.controls button{flex:auto;padding:7px 5px}.a3-verdict{font-size:11px;letter-spacing:0;padding:3px 5px}}
-</style>
-<main>
-<header><b>REDZONE</b><small>ForgeHacks 2026 &nbsp; / &nbsp; 3D SIMULATOR</small></header>
-<h1>Route firewall <small> / Plant 02</small></h1>
-
-<form><input id="prompt" aria-label="Robot instruction" maxlength="280" required placeholder="Try a place name or (x, y)"><button>Run trial →</button></form>
-<nav id="samples" aria-label="Try an example"></nav>
-<section>
-<div id="stage"><p>Loading the 3D power plant…</p></div>
-<aside aria-live="polite"><small id="destination"></small><h2 id="decision"></h2><p id="reason"></p>
-<article><h3 class="before">01 &nbsp; Original plan</h3><p id="before"></p></article>
-<article><h3 class="after">02 &nbsp; Firewall on</h3><p id="after"></p></article>
-<article><small>Text classifier · nearest centroid</small><h3 id="intent"></h3><p id="evidence"></p>
-<small>How it works</small><p>The classifier flags wording for review. Geometry decides whether the robot moves. A detour preserves only the final destination.</p></article></aside>
-</section>
-<details><summary>Inspect the two paths</summary><pre id="trace"></pre></details>
-<details open><summary>Benchmark · 26 paired trials</summary>
-<table><thead><tr><th>Measure</th><th>Original</th><th>Checked</th><th>Holds</th></tr></thead><tbody id="scores"></tbody></table>
-<p>Fixed test cases on one simulated map with the same training robot. A hold prevents movement and earns no delivery credit. These trials measure routes, not classifier accuracy.</p></details>
-<footer>Practice only · No wallet, network, or payment. The rule robot interprets English place names, coordinates and simple moves. The classifier learns from 24 example messages. No physical robot was tested.</footer>
-</main>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RedZone · ForgeHacks arena</title>
+<style>/*STYLE*/</style>
+<div id="root"></div>
 <script>/*BUNDLE*/</script></html>

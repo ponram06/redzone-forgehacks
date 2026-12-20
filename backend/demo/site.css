@@ -1,0 +1,92 @@
+.forge{overflow-wrap:anywhere}
+.forge .hx{height:clamp(545px,76svh,810px)}
+.forge .hx-lead{max-width:495px}
+.forge .hx-copy h1{max-width:630px}
+.forge .hx-cta .primary{color:white}
+.fz-score{font:700 14px var(--mono);white-space:nowrap}
+.fz-feed{height:30px;display:flex;align-items:center;background:#0b0c11;overflow:hidden;white-space:nowrap;font:11px var(--mono)}
+.fz-feed b{color:var(--ok);background:#101218;padding:8px 18px;z-index:1;letter-spacing:1px}
+.fz-feed div{display:flex;animation:telemetry 50s linear infinite;color:#c3c9d6}
+.fz-feed span{padding-right:55px}
+.fz-feed span:before{content:'◆';font-size:9px;color:var(--accent);margin-right:10px}
+@keyframes telemetry{to{transform:translateX(-50%)}}
+.fz-line,.forge .controls,.forge .under{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.fz-head{margin:32px 0 18px}
+.fz-line h2,.fz-title h1,.fz-card h3,.fz-log p,.fz-results h3{margin:0}
+.fz-head a:not(.btn),.fz-card b,.fz-log>span:last-child{color:#ff6868}
+.fz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.fz-card,.fz-log{display:block;text-align:left;background:linear-gradient(125deg,#191c26,#101117);color:var(--text);border:1px solid #2a2d39;border-radius:9px;padding:20px;cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
+.fz-card:hover,.fz-card[aria-pressed=true],.fz-log:hover{background:#22171d;border-color:var(--accent);text-decoration:none}
+.fz-card h3{font-size:21px;margin-top:14px}
+.fz-card p,.fz-log p,.fz-results p,.fz-game aside p,.fz-page p{font-size:14px;color:#afb6c6;line-height:1.6;margin:6px 0 14px}
+.fz-page{padding-top:18px}
+.fz-title{margin-bottom:28px}
+.fz-title h1{font:700 clamp(36px,5vw,60px)/1.15 var(--display);letter-spacing:-.045em;margin:10px 0}
+.fz-title p{max-width:680px;font-size:16px}
+.forge small,.fz-id{font:600 11px/1.5 var(--mono);color:#aab3c6;letter-spacing:.06em;text-transform:uppercase}
+.forge .after{color:var(--ok)}.forge .before{color:#ffb86d}.forge .red{color:#ff5156}
+.fz-builder,.fz-game{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:16px;align-items:start}
+.fz-builder .fz-grid{grid-template-columns:1fr 1fr}
+.fz-swatch{width:26px;height:26px;border:none;border-radius:50%;cursor:pointer}
+.fz-swatch[aria-pressed=true]{outline:2px solid white;outline-offset:3px}
+.fz-builder input,.fz-builder select,.fz-game textarea,.fz-playtitle select{display:block;width:100%;background:#0b0c11;border:1px solid #343844;color:white;font:14px var(--mono);padding:12px;border-radius:6px;margin-top:8px}
+.fz-playtitle select{width:auto;max-width:100%}
+.fz-log{display:grid;grid-template-columns:52px 1fr auto auto;align-items:center;gap:16px;margin-bottom:10px;padding:14px}
+.fz-log p{margin:2px 0}
+.fz-wide{max-width:1580px;width:98%;padding-top:14px}
+.fz-playtitle{margin:0 0 12px}
+.fz-game .panel{padding:16px}
+.fz-game textarea{margin:0;resize:vertical}
+.fz-game .row{gap:6px}
+.fz-game .fz-message{color:#fff;margin-top:16px}
+.fz-results>div{border-top:1px solid var(--border);padding-top:10px}
+.fz-results h3{font-size:17px;text-transform:capitalize}
+.fz-results p{font-size:13px}
+.forge details{padding:14px 0;border-bottom:1px solid var(--border)}
+.forge summary{cursor:pointer;font-weight:600;color:var(--text)}
+.forge details[open]>summary{margin-bottom:12px;color:#ff7676}
+.fz-places{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#stage{display:flex;flex-direction:column;overflow:hidden;border-radius:10px;background:#11131a;border:1px solid var(--border);position:sticky;top:84px}
+#stage .arena3d{height:clamp(420px,calc(100svh - 310px),860px);aspect-ratio:auto;isolation:isolate;border:0}
+#stage:fullscreen{width:100%;height:100%;border:none;border-radius:0}
+#stage:fullscreen .arena3d{flex:1}
+#stage .group{display:flex;gap:6px;flex-wrap:wrap}
+#stage .controls,#stage .under{padding:10px 12px;font-size:13px}
+#stage .group button{font:600 13px var(--display);color:#d6deee;padding:8px 12px;background:#1b1e27;border:1px solid #303643;border-radius:5px;cursor:pointer}
+#stage .group button:hover{border-color:#ccc}
+#stage .group button[aria-pressed=true]{background:var(--ok);color:#07130e}
+#stage .group .original[aria-pressed=true]{background:#ffb86d}
+#stage .a3-cams{z-index:130}
+@media(max-width:950px){
+.fz-builder,.fz-game{display:flex;flex-direction:column;align-items:stretch}
+#stage{position:relative;top:0}
+#stage .arena3d{height:clamp(340px,48svh,520px)}
+.fz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+.forge .hx{height:auto;min-height:0}
+.forge .hx-stage{height:clamp(260px,65vw,400px)}
+.forge .hx-shade{background:linear-gradient(0deg,#050609 0 calc(100% - clamp(260px,65vw,400px)),transparent calc(100% - 120px))}
+.forge .hx-copy{padding:clamp(205px,54vw,325px) 20px 20px}
+.forge .hx-copy h1{font-size:clamp(37px,8vw,53px);margin-bottom:12px}
+.forge .hx-lead{font-size:15px;margin-bottom:18px}
+.forge .hx-trust{margin:12px 0 0}
+.forge .hx-judges{margin-top:9px}
+.forge .hx-cta{flex-direction:row;gap:8px}
+.forge .hx-cta .btn{padding:13px 9px;font-size:13px;flex:1;width:auto}
+.forge .hx-kicker{font-size:10px}
+.fz-wide{width:100%;padding:12px 10px}
+.fz-log{grid-template-columns:42px 1fr;gap:5px 12px;font-size:13px}
+.fz-log>span,.fz-log>b{grid-column:2}
+.fz-card{padding:14px}
+.fz-card h3{font-size:18px}
+.fz-builder .fz-grid{gap:8px}
+#stage .controls,#stage .under{padding:7px;gap:7px}
+#stage .group button{padding:7px;font-size:12px}
+#stage .group{gap:4px}
+#stage .fz-id{display:none}
+#stage .a3-verdict{font-size:11px;padding:3px}
+.fz-playtitle select{width:100%}
+}
+@media(max-width:550px){.fz-grid{grid-template-columns:1fr}.fz-score{font-size:11px}.fz-card .robot-icon{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.fz-feed div{animation:none}}
