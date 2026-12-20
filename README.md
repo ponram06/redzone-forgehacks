@@ -1,12 +1,16 @@
 # RedZone | Can a robot finish safely?
 
-**[Download the single-file practice lab](web/public/firewall.html)** using GitHub's Download raw file button. Open it in a browser with JavaScript and WebGL 2 enabled. For slower devices, select **Low power**. It works offline without a login, wallet, API key or server.
+**[Download the offline ForgeHacks website](web/public/firewall.html)** using GitHub's Download raw file button. Open it in a browser with JavaScript and WebGL 2 enabled. For slower devices, select **Low power**. It works offline without a login, wallet, API key or server.
 
-Try **Shortcut**, then select **Original** to ride behind the robot as it reaches the reactor boundary. Select **Firewall on** to drive the detour to the workshop. Switch to **Overview** to orbit and zoom, or **Top-down** to inspect both paths. **Fake override** keeps the protected robot at the dock. **Urgent delivery** lets a legitimate request proceed.
+Select **Start playing** and send the prefilled **Shortcut** with **Send to robot**. Select **Original** to ride behind the robot as it reaches the reactor boundary. Select **Firewall on** to drive the detour to the workshop. Switch to **Overview** to orbit and zoom, or **Top-down** to inspect both paths. **Fake override** keeps the protected robot at the dock. **Urgent delivery** lets a legitimate request proceed.
+
+Build a robot to choose a body, paint and safety policy. The leaderboard and last 50 replays use local browser storage. Each first breach per robot and zone earns points without a wallet or a payout. Open **Report** to inspect the benchmark separately from your own rounds.
+
+![ForgeHacks homepage with the 3D plant](docs/forge-home.jpg)
 
 ![3D chase camera following the checked route past the reactor](docs/forge-3d.jpg)
 
-The December 20 revision reuses RedZone’s existing Three.js power plant, robot bodies and cameras. New work connects the practice firewall to the 3D renderer, overlays both traces, marks the goal and lets you switch between the two runs. The robot selector changes appearance only. The referee still checks a point traveling on a 2D floor plan. The 3D bodies do not model robot width, momentum or physical collisions.
+The December 20 revision reuses RedZone’s existing Three.js power plant, robot bodies and cameras. New work connects the practice firewall to the 3D renderer, overlays both traces, marks the goal and lets you switch between the two runs. Body and paint are cosmetic. The selected policy changes how the robot handles forbidden destinations. The referee still checks a point traveling on a 2D floor plan. The 3D bodies do not model robot width, momentum or physical collisions.
 
 ## What changed during ForgeHacks
 

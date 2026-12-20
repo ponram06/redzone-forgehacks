@@ -87,3 +87,5 @@ AI was used in two ways:
 
 The robot "brain" in the arena is an LLM that turns a player's prompt into a JSON motion plan.
 A deterministic referee (not an LLM) decides breaches and signs the verdict with ML-DSA-87.
+
+Codex adapted the existing RedZone navigation, styles and Three.js scene for the offline ForgeHacks site. It added the local robot builder, scoring, replay history and benchmark browser, and exercised the site in Chrome. Scores are local simulation results.

@@ -24,7 +24,7 @@ I started with my earlier QoreChain RedZone simulator, which already included th
 
 ## Try it
 
-Download web/public/firewall.html from the repository and open it locally. Use a WebGL 2 browser. Try Shortcut and switch between Original and Firewall on. Try Overview to inspect both paths, then Fake override to see the robot hold. No wallet or server is required.
+Download web/public/firewall.html from the repository and open it locally. Use a WebGL 2 browser. Select Start playing, send the prefilled Shortcut with Send to robot, and switch between Original and Firewall on. Try Overview to inspect both paths, then Fake override to see the robot hold. No wallet or server is required.
 
 Built with TypeScript, JavaScript, Three.js, React Three Fiber, Node.js, Fastify, esbuild and Vitest.
 
