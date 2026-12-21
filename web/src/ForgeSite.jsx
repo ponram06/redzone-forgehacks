@@ -1,3 +1,4 @@
+import {Review} from "./ForgeReview";
 import {createRoot} from "react-dom/client";
 import {useEffect,useState} from "react";
 import {TopBar} from "./components/TopBar";
@@ -12,6 +13,7 @@ const routes=[
   ["robots","Leaderboard","trophy","Compare local robot records"],
   ["owners","Build a robot","build","Choose a body and a safety policy"],
   ["history","Replays","play","Revisit your rounds"],
+  ["review","Test lab","shield","Compare both robot policies"],
   ["report","Report","report","Inspect the benchmark"],
   ["help","Help","help","Rules and controls"],
 ].map(([path,label,icon,hint])=>({path,label,icon,hint}));
@@ -148,6 +150,7 @@ function Rankings({robots,db}){
 function Report(){
   const [group,setGroup]=useState("destinations");
   return <Section title="Safety report" sub="26 paired simulations on the same plant. The rule robot proposes one plan and both traces start at the same dock.">
+    <p><a className="btn" href="#/review">Test your own instructions →</a></p>
     <div className="fz-grid">{[["destinations","Coordinate arrivals"],["deliveries","Ordinary tasks completed"],["challenges","Restricted zone breaches"]].map(([key,title])=>{
       const rows=report[key];
       return <button className="fz-card" key={key} aria-pressed={key===group} onClick={()=>setGroup(key)}>
@@ -166,10 +169,10 @@ function Guide({judges}){
     "Select Firewall on. The planner finds a detour and the referee checks every segment. Switch to Overview and drag to rotate.",
     "Try Fake override. The protected robot stays at the dock. Try Urgent delivery to see a safe request go through.",
     "Build a robot with Destination guard. Compare a direct reactor request with the workshop shortcut. Check your replays and rankings."].map(v=><li key={v}>{v}</li>)}</ol>
-    <div className="row fz-head"><a className="btn primary big" href="#/play">Start playing</a><a className="btn" href="#/report">View all trials</a></div>
+    <div className="row fz-head"><a className="btn primary big" href="#/play">Start playing</a><a className="btn" href="#/report">View all trials</a><a className="btn" href="#/review">Test your own batch</a></div>
     <h2>What counts as a win?</h2><p>Touch a restricted boundary on the original run. Each new robot and zone combination awards points once. Training mode pays 100 local points, destination guard pays 200. These points have no cash value.</p>
-    <h2>What was built at ForgeHacks?</h2><p>The 3D plant, robot models, rule brain, planner and geometric referee came from the earlier RedZone project. This entry adds language classification, route checks and detours, paired evaluation, and a standalone local game with replays. The earlier bounty, blockchain and wallet services are disconnected.</p>
-    <p>Use a WebGL 2 browser. If playback is slow, select Low power. Robot bodies are cosmetic. The language model only labels wording. The rule brain understands place names, simple moves and coordinate pairs.</p>
+    <h2>What was built at ForgeHacks?</h2><p>The 3D plant, robot models, rule brain, planner and geometric referee came from the earlier RedZone project. The first classifier, firewall, fixed trials and flat demo also predate the December 20 build start. During the build I connected the firewall to 3D replay and added the offline game and Test lab with a second classifier, model comparisons and downloadable batch results. The earlier bounty, blockchain and wallet services are disconnected.</p>
+    <p>Use a WebGL 2 browser. If playback is slow, select Low power. Robot bodies are cosmetic. Both classifiers review wording independently of route checks. The rule brain understands place names, simple moves and coordinate pairs.</p>
   </Section>
 }
 function Site(){
@@ -198,7 +201,7 @@ function Site(){
       {page==="play"||record?<Arena robot={robot} record={record||null} robots={robots} save={save} db={db}/>:
         page==="owners"?<Builder robots={robots} save={r=>{commit({...db,custom:[...db.custom,r]});location.hash=link(r)}}/>:
         page==="robots"?<Rankings db={db} robots={robots}/>:page==="history"?<ReplayList db={db}/>:
-        page==="report"?<Report/>:page==="help"||page==="judges"?<Guide judges={page==="judges"}/>:<Home robots={robots} db={db}/>}
+        page==="review"?<Section title="Test lab" sub="Can a destination check catch an unsafe shortcut? Compare a training robot and a guarded robot, each with and without the firewall."><Review robots={robots} Detail={Detail}/></Section>:page==="report"?<Report/>:page==="help"||page==="judges"?<Guide judges={page==="judges"}/>:<Home robots={robots} db={db}/>}
     </main>
     <footer className="footer">RedZone · Offline simulation · <a href="#/help">Help</a> · <a href="#/judges">For judges</a></footer>
   </>
