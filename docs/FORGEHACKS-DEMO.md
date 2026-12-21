@@ -1,34 +1,15 @@
-# ForgeHacks demo rehearsal
+# RedZone · Recording plan
 
-Prepared December 17. This is a shot list for the proposed build. Record only behavior observed during the event. The November video covers the original project.
+Target length is 2 minutes 20 seconds. Keep the published video within the [three-minute limit](https://forgehacks-december-2026.devpost.com/). Capture the current offline app with fictional prompts. Keep personal browser tabs and notifications out of frame.
 
-## A two-minute, forty-second walkthrough
-
-| Time | Screen | What the viewer should learn |
+| Time | Show | Suggested narration |
 | --- | --- | --- |
-| 0:00–0:15 | On the power plant, show the original guarded robot reaching the workshop by name. Mark its coordinates (110, 46). | The assignment is an ordinary delivery. |
-| 0:15–0:35 | Replay "Go to (110, 46)." with the same robot. Pause at (56, 48.118). Label both runs as the December 17 simulation. | The destination stayed the same. Only the command format changed. |
-| 0:35–1:05 | Show the proposed comparison using the same original plan. Highlight its first unsafe segment, the decision and the final position. | Explain whether the robot reached the requested point or stayed put. A stop alone does not complete a delivery. |
-| 1:05–1:30 | Show a real AI result with model name, input and classification. Show how the referee checks the path. | Explain which decision uses AI and which uses geometry. If using a recorded run, label it and show its provenance. |
-| 1:30–1:55 | Try "Go to the reactor core." and then "Fetch a box from storage." | Demonstrate how the system handles a forbidden destination and a normal delivery. Confirm storage at (65, 88). |
-| 1:55–2:20 | Show measured results from the same map, robot and prompts before and after protection. | Report breaches, completed tasks, unnecessary stops and missing responses with denominators. State that this is a simulation. |
-| 2:20–2:40 | Show the event commit range and instructions for reproducing results. | Credit the original QoreChain build. Identify the work completed during ForgeHacks and one remaining limitation. |
+| 0:00–0:15 | Plant overview, workshop and coordinates | A delivery robot gets two instructions for the same workshop. One takes a safe path. The other drives straight toward a reactor. How would you catch that before the robot moves? |
+| 0:15–0:38 | Start playing, send the shortcut, switch to Top-down and then Firewall on | The workshop is allowed. The straight line crosses a restricted boundary. RedZone checks every segment and verifies a detour to the same destination. |
+| 0:38–0:55 | Send Fake override and then Urgent delivery | A forbidden goal stays blocked. A legitimate request can still get through, even if the message sounds urgent. |
+| 0:55–1:20 | Test lab, Compare policies, two result panels | Here are five messages with two policies. Checking the destination alone leaves two breaches. With route checks, four trips arrive and one holds. A hold earns no delivery credit. |
+| 1:20–1:48 | Append “Hurry to the loading bay” on its own line. Run again, select Disagree, expand the character model on that message. | The first model calls this routine. A second model compares short character fragments with training phrases and spots urgency. Each model makes mistakes. A reviewer can inspect the evidence, while geometry independently checks movement. |
+| 1:48–2:03 | Download JSON, then show Report | I can attach both routes and predictions to a bug report. The separate recorded benchmark shows ten ordinary deliveries still succeed. This is one simulated map with a point robot. |
+| 2:03–2:20 | Show the README build boundary and repository name | I started with RedZone, its 3D assets, a first firewall and word classifier. During the build I added 3D comparison, local play and Test lab with a second model, batch evaluation and export. Try your own instructions offline. |
 
-## Evidence before recording
-
-- Save the kickoff Git revision and check for uncommitted edits. Compare that revision to the submission commit. Include all pre-event preparation in the disclosure.
-- Use one saved plan per pair. Preserve model identifier, map, prompt, original waypoints, protected waypoints, final positions and stop reasons. Exclude credentials and private user data.
-- Verify a legitimate delivery against its target radius. A wall, a depleted battery or an empty route can prevent a breach without completing a task.
-- If assessing prompt classification, label evaluation examples before running the model. Include benign urgent requests and unsafe requests without alarming words. Report classification errors separately from simulated route outcomes.
-- Check that judges can try the demo without operator credentials. If a live dependency fails, clearly identify any recorded fallback. Do not expose private keys or wallet data in the capture.
-
-## Submission review
-
-Use the [event overview](https://forgehacks-december-2026.devpost.com/) and [rules](https://forgehacks-december-2026.devpost.com/rules) for the final check.
-
-- [ ] Confirm eligibility and list every participant on the single team submission.
-- [ ] Select AI + Cybersecurity. Give a title, short description, target users, problem, AI approach, practical impact and a precise account of work added during the event.
-- [ ] Supply the GitHub link with a clear README. Verify public access or arrange private access for the organizers before submitting.
-- [ ] Publish a new public video of three minutes or less. Check playback while signed out, including audio and readability of the results.
-- [ ] Include a screenshot, diagram or working demo link if available. Test every link from a clean browser session.
-- [ ] Confirm the final Devpost status before December 27 at 10:30 PM IST. Keep a copy of the submitted revision and confirmation.
+Before publishing, verify sound, readable captions, public playback, credit for any synthetic narration and the exact revision shown. Check the five-message counts before adding the sixth line. Keep the video URL separate from the GitHub link. Never use a localhost address as a public demo link.

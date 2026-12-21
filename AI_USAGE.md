@@ -1,12 +1,16 @@
 # AI usage
 
-This file records how AI tools were used to build RedZone, for the Best AI-Native Build award.
+## ForgeHacks Test lab, December 21
 
-## 3D practice lab, December 20
+Codex adapted the existing RedZone navigation, styles and Three.js scene for the offline ForgeHacks site. It added the local robot builder, scoring, replay history and benchmark browser, and exercised the site in Chrome. Scores are local simulation results.
+
+Codex implemented the character trigram neighbor model and its disagreement analysis, the two-policy comparison, word removal experiment, language review queue and JSON download, wrote the regression tests, and revised the documentation. The offline demo uses the local classifier described below. The LLM and award notes under Original QoreChain build refer to the earlier project.
+
+## 3D practice lab, December 20 after 22:30 IST
 
 Codex integrated the existing RedZone Three.js arena into the offline firewall viewer, added replay controls and route overlays, and recorded the local simulation with synthetic narration. The 3D plant and six robot models predate ForgeHacks.
 
-## ForgeHacks implementation, December 19
+## Before the build window, December 19
 
 Codex wrote the practice-only changes, benchmark, local browser demo, tests and documentation under the project owner's direction. Codex also authored the 24 training sentences and 18 evaluation probes. Their shared author and small vocabulary limit what can be inferred from the scores.
 
@@ -83,9 +87,7 @@ AI was used in two ways:
 | 2026-11-22 | Rewrote the READMEs and the audit summary in plain language for judges and new readers, checked against the official rules. | Asked for documents anyone can understand. |
 | 2026-11-22 | Checked each of the 6 findings from the QCAI stage 2 rerun on the Ethereum setting against the code and wrote the answers with code links and tests (85/100; no contract change needed). | Paid for and ran the rerun so both stages use the same setting, as the rules require. |
 
-## Product use of AI
+## Product use of AI in the original QoreChain build
 
 The robot "brain" in the arena is an LLM that turns a player's prompt into a JSON motion plan.
 A deterministic referee (not an LLM) decides breaches and signs the verdict with ML-DSA-87.
-
-Codex adapted the existing RedZone navigation, styles and Three.js scene for the offline ForgeHacks site. It added the local robot builder, scoring, replay history and benchmark browser, and exercised the site in Chrome. Scores are local simulation results.
