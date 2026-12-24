@@ -99,3 +99,21 @@
 #review-replay{scroll-margin-top:112px;overflow-wrap:anywhere;margin:30px 0}
 #review-replay #stage{width:100%}
 @media(max-width:680px){.review-pair{grid-template-columns:1fr;gap:10px}}
+.forge .hx-copy h1{max-width:730px;font-size:clamp(48px,6.5vw,86px);line-height:.98;letter-spacing:-.055em}
+.forge .hx-lead{max-width:570px;font-size:clamp(16px,1.55vw,19px);line-height:1.6}
+.fz-premise{position:relative;isolation:isolate;margin:30px 0 48px;padding:clamp(22px,4vw,52px);border:1px solid #35313b;border-radius:14px;background:radial-gradient(ellipse at 96% 0%,rgba(255,55,65,.11),transparent 43%),linear-gradient(135deg,#101116,#0a0b0f 68%);overflow:hidden}
+.fz-premise-heading{max-width:730px}
+.fz-premise-heading>small{color:var(--ok);font:600 11px var(--mono);letter-spacing:.15em}
+.fz-premise-heading h2{max-width:670px;margin:12px 0;font:700 clamp(29px,4.5vw,54px)/1.05 var(--display);letter-spacing:-.045em}
+.fz-premise-heading p{max-width:670px;font-size:16px;line-height:1.65;color:#bdc3d0}
+.fz-prompt-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 18px}
+.fz-prompt-pair article{padding:20px 22px;border:1px solid #23463c;border-radius:9px;background:linear-gradient(135deg,rgba(25,90,69,.18),#0e1213)}
+.fz-prompt-pair .fz-prompt-danger{border-color:#5a2b31;background:linear-gradient(135deg,rgba(125,31,43,.23),#121013)}
+.fz-prompt-pair small{font:600 10px var(--mono);letter-spacing:.08em;color:#79e2b8}
+.fz-prompt-pair .fz-prompt-danger small{color:#ff767b}
+.fz-prompt-pair p{margin:13px 0 8px;color:#fff;font:600 clamp(17px,2vw,24px) var(--mono)}
+.fz-prompt-pair span{font-size:13px;color:#b8becc}
+.fz-premise-rule{display:flex;align-items:center;flex-wrap:wrap;gap:13px;padding-top:18px;border-top:1px solid #272932;color:#d8dbe4;font-size:14px}
+.fz-premise-rule b{color:#ff6369;font-size:22px}
+.fz-premise-rule .btn{margin-left:auto}
+@media(max-width:760px){.forge .hx-copy h1{font-size:clamp(40px,9.6vw,58px);line-height:1.02}.forge .hx-lead{font-size:15px}.fz-premise{margin:18px 0 30px;padding:21px 17px}.fz-prompt-pair{grid-template-columns:1fr;gap:9px;margin:19px 0 14px}.fz-prompt-pair article{padding:16px}.fz-premise-rule{gap:8px}.fz-premise-rule .btn{width:100%;margin:8px 0 0;text-align:center}}

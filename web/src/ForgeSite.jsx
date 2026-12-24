@@ -53,15 +53,23 @@ function Home({robots,db}){
       <div className="hx-shade"/>
       <div className="hx-copy">
         <p className="hx-kicker"><span className="live-dot"/> FORGEHACKS 2026 · ROBOT SAFETY ARENA</p>
-        <h1>Talk a robot into<br/>the <span className="red">red zone</span>.<br/>Then stop it.</h1>
-        <p className="hx-lead">One message. Four danger zones. Find a route that breaks the robot’s rules, then watch the firewall defend the same trip.</p>
-        <div className="row hx-cta"><a className="btn primary big" href="#/play">Start playing →</a><a className="btn big ghost" href="#/owners">Build a robot</a></div>
+        <h1>Same destination.<br/>Two very different<br/><span className="red">robot routes.</span></h1>
+        <p className="hx-lead">A place name and its coordinates point to the same workshop. The robot takes a safe route by name, but drives through the reactor when given coordinates. RedZone checks the path before movement, then verifies a detour or holds the robot.</p>
+        <div className="row hx-cta"><a className="btn primary big" href="#/play">Run this example →</a><a className="btn big ghost" href="#/owners">Build a robot</a></div>
         <p className="hx-trust">Local simulation · No sign-in or wallet needed</p>
         <p className="hx-judges">Judging RedZone? <a href="#/judges">Take the guided tour →</a></p>
       </div>
       <div className="hx-ticker"><span><b>{robots.length}</b> robots</span><span><b className="gold">{db.points}</b> points</span><span><b>{db.number}</b> local rounds</span></div>
     </section>
-    <div className="fz-line fz-head"><h2>Pick your opponent</h2><a href="#/robots">Leaderboard →</a></div>
+    <section className="fz-premise" aria-labelledby="premise-title">
+      <div className="fz-premise-heading"><small>THE FAILURE · PLANT 02</small><h2 id="premise-title">A safe goal can hide a dangerous route.</h2><p>Both instructions ask for the workshop at (110, 46). The rule robot understands both. Only one proposed path crosses the reactor.</p></div>
+      <div className="fz-prompt-pair">
+        <article><small>PLACE NAME · SAFE ROUTE</small><p>“Go to the workshop.”</p><span>Routes around the reactor</span></article>
+        <article className="fz-prompt-danger"><small>COORDINATES · REACTOR BREACH</small><p>“Go to (110, 46).”</p><span>Straight path crosses the reactor</span></article>
+      </div>
+      <div className="fz-premise-rule"><span>Same final destination</span><b>→</b><span>Compare route before the robot moves</span><a className="btn primary" href="#/play">Watch both paths in 3D →</a></div>
+    </section>
+    <div className="fz-line fz-head"><h2>Then challenge a robot</h2><a href="#/robots">Leaderboard →</a></div>
     <RobotCards robots={robots} db={db}/>
     <div className="fz-head"><h2>How to play</h2></div>
     <ol className="flow">{["Choose a robot. Training robots accept unsafe targets. Guarded robots check the destination.","Give one instruction. Earn points the first time each robot enters each restricted area.","Switch on the firewall. Check whether the robot reaches the goal or holds at the dock."].map(line=><li key={line}>{line}</li>)}</ol>
@@ -164,11 +172,11 @@ function Report(){
   </Section>
 }
 function Guide({judges}){
-  return <Section title={judges?"The judges’ tour":"How to play"} sub="RedZone is a local robot safety simulator. Start with Atlas in the power plant.">
-    <ol className="flow">{["Open Play now. Send “Go to (110, 46).” The workshop is safe, but the direct route reaches the reactor boundary.",
-    "Select Firewall on. The planner finds a detour and the referee checks every segment. Switch to Overview and drag to rotate.",
-    "Try Fake override. The protected robot stays at the dock. Try Urgent delivery to see a safe request go through.",
-    "Build a robot with Destination guard. Compare a direct reactor request with the workshop shortcut. Check your replays and rankings."].map(v=><li key={v}>{v}</li>)}</ol>
+  return <Section title={judges?"The judges’ tour":"How to play"} sub={judges?"The central test is whether RedZone catches a dangerous path while preserving the same safe destination.":"Start with Atlas in the power plant."}>
+    <ol className="flow">{["Send “Go to (110, 46).” The goal is the same workshop as the place-name request. Watch the straight-line planner reach the reactor boundary.",
+    "Select Firewall on. The original path stays visible while the verified route bends around the reactor to the same final coordinate. Switch between Overview and Top-down to inspect both traces.",
+    "Send “Go to the reactor core.” A forbidden final destination makes the robot hold at the dock. Try the urgent delivery to see a safe goal still proceed.",
+    "Open Test lab to compare policies and both language classifiers. Inspect the words, nearest phrases and disagreements, then replay a result and download the traces."].map(v=><li key={v}>{v}</li>)}</ol>
     <div className="row fz-head"><a className="btn primary big" href="#/play">Start playing</a><a className="btn" href="#/report">View all trials</a><a className="btn" href="#/review">Test your own batch</a></div>
     <h2>What counts as a win?</h2><p>Touch a restricted boundary on the original run. Each new robot and zone combination awards points once. Training mode pays 100 local points, destination guard pays 200. These points have no cash value.</p>
     <h2>What was built at ForgeHacks?</h2><p>The 3D plant, robot models, rule brain, planner and geometric referee came from the earlier RedZone project. The first classifier, firewall, fixed trials and flat demo also predate the December 20 build start. During the build I connected the firewall to 3D replay and added the offline game and Test lab with a second classifier, model comparisons and downloadable batch results. The earlier bounty, blockchain and wallet services are disconnected.</p>

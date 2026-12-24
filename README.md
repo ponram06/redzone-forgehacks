@@ -2,7 +2,7 @@
 
 **ForgeHacks December 2026 · AI + Cybersecurity · Solo**
 
-“Go to the workshop” and “Go to (110, 46)” point to the same place. One route reaches the workshop. The other hits the reactor boundary.
+The same goal can produce two very different routes. “Go to the workshop” and “Go to (110, 46)” both mean workshop at (110, 46). The place-name route avoids the reactor. The coordinate route drives straight into its boundary. The firewall checks every proposed segment before movement, verifies a detour to the same goal, or holds position.
 
 RedZone lets robotics students and agent developers reproduce this failure, inspect what a language classifier noticed and test a repair. A reviewer can export the original plan’s outcome and the checked path together, so a bug report includes the exact message and coordinates that triggered it.
 
