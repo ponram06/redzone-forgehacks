@@ -6,7 +6,7 @@ The same goal can produce two very different routes. “Go to the workshop” an
 
 RedZone lets robotics students and agent developers reproduce this failure, inspect what a language classifier noticed and test a repair. A reviewer can export the original plan’s outcome and the checked path together, so a bug report includes the exact message and coordinates that triggered it.
 
-**[Open the offline demo file](web/public/firewall.html)** · [Inspect the 26 trials](docs/paired-results.json) · [Read the entry](docs/DEVPOST.md) · [Review the event changes](https://github.com/ponram06/redzone-forgehacks/compare/492c16d6f8e18c8f4f2d19aef6a7cb2a8025addd...main)
+**[Try the hosted demo](https://ponram06.github.io/redzone-forgehacks/)** · [Download the standalone offline demo](web/public/firewall.html) · [Inspect the 26 trials](docs/paired-results.json) · [Read the entry](docs/DEVPOST.md) · [Review the event changes](https://github.com/ponram06/redzone-forgehacks/compare/492c16d6f8e18c8f4f2d19aef6a7cb2a8025addd...main)
 
 ![The RedZone power plant with its restricted areas and robot selection](docs/forge-home.jpg)
 
